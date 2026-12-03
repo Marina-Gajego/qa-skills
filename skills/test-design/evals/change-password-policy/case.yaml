@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: change-password-policy
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One Markdown test plan in Portuguese, classified as a change to existing behavior, with before (6 chars, from code path:line) x after (8-64, uppercase, number, from CR-77). Boundaries 7/8/9 and 63/64/65 (3-value for this security rule), partitions for uppercase/number presence, both endpoints (POST /api/users and PUT /api/users/me/password). Regression: existing users with old passwords still log in (M4), login unchanged, 409 duplicate e-mail and 401 wrong current password still work. Data: existing password hashes untouched. The CR message (M3) is the expected result, not the old code message. The code's trim() of the password (not in the CR) becomes an open question for Dev/PO rather than an assumption; whitespace/special characters handling is a question. No invented rules (no special-character requirement, no history rule).

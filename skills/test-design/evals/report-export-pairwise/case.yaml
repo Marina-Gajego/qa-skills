@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: report-export-pairwise
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Portuguese plan with a classification tree (format, period, grouping, profile) and a pairwise table generated or verified for all pairs, honoring the constraints R1 (PDF only up to 31 days), R3 (Analista without Personalizado) and R4 (Mês only for 30+ days); each combination has an expected result from the rules. Boundaries: 31/32 days for PDF, 29/30 days for Mês, 365/366 days for Personalizado, end date = start date / one day before. Performance case with the sourced R6 target (100k rows, 60 s). Gaps as questions: whether "Hoje"/"7 dias" count as days for R4, inclusive limits of "até 31 dias", empty period with no sales, file content for PDF, ticket médio rounding, Gestor-specific rules (none stated).

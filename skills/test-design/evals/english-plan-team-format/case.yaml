@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: english-plan-team-format
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The chat reply is in Portuguese (language: pt-BR) and the plan is in English (report_language: en), with English section titles. Gherkin follows test-case-writing.md: English without a language header, declarative UI steps, titles "Should ... when ...", tags @ACC-212 then @smoke/@regression then @api/@ui, snake_case Examples columns. Models: boundaries 5/6 addresses (and 4), complement 60/61, ZIP 7/8/9 digits; state model for default address. Gaps as questions: ZIP with mask/hyphen, other field limits, deleting a non-default address message, concurrency of default, whether a customer with 5 addresses sees the button.

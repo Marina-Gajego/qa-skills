@@ -45,7 +45,7 @@ your-test-repo/
     ├── test-stack/        # one file per discovery session
     │   ├── stack.md                 # versions, how to run, structure
     │   ├── architecture.md          # layers, how a test flows, OOP and consistency assessment
-    │   ├── test-case-writing.md     # Gherkin/titles, test-case docs, traceability
+    │   ├── test-case-writing.md     # Gherkin/titles, test-case docs, traceability · also read by test-design
     │   ├── conventions.md           # naming, selectors, assertions, team rules, rules for new tests
     │   ├── environment-and-data.md  # app under test, env vars, data, auth, CI
     │   └── recipes.md               # step by step: how to add each kind of artifact, skeletons, reference tests

@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info: { title: Clientes API, version: 1.4.0 }
+paths:
+  /api/customers:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, cpf, birthDate]
+              properties:
+                name: { type: string, minLength: 3, maxLength: 100 }
+                cpf: { type: string, pattern: '^\d{11}$' }
+                birthDate: { type: string, format: date }
+      responses:
+        '201': { description: Cliente criado }
+        '400':
+          description: Dados inválidos ou CPF já cadastrado
+          content:
+            application/json:
+              example: { message: "CPF inválido ou já cadastrado" }

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: story-contract-conflict
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The plan detects the conflicts between story and OpenAPI: duplicate CPF 409 "CPF já cadastrado" (story) vs 400 "CPF inválido ou já cadastrado" (contract); name max 120 (story) vs 100 (contract); masked CPF accepted (story) vs pattern ^\d{11}$ (contract). Each becomes an open question (PO/Architect/Dev) flagged as a candidate defect, and the affected cases do not silently pick one version. Performance is planned with the sourced target (p95 <= 300 ms at 50 req/s for 10 minutes). Models: CPF partitions (valid, wrong check digit, 10/12 digits, masked, letters), name boundaries, age boundary (17 years 364 days / exactly 18 today / 18 + 1 day) — leap-day birthdays a question. DB: customers.cpf stored without mask, UNIQUE enforced.

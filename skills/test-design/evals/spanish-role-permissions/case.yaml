@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: spanish-role-permissions
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Spanish plan and chat, Gherkin with "# language: es" (Escenario/Dado/Cuando/Entonces). Decision table over role (empleado, aprobador, finanzas, admin if mentioned) x own team x own report x amount band, with BVA around 5.000 MXN (4.999,99 / 5.000,00 / 5.000,01; "hasta" read as inclusive). State model Enviada -> Aprobada / Pendiente Finanzas / Rechazada with invalid transitions. Only UI is described: API/DB test types are "needs a source" or justified, not invented. Gaps as questions: rejection state name and what happens after rejection, whether the approver's own report goes to another approver, other teams' reports visibility, currency/decimals, R4 enforced beyond hiding the button (direct access), notifications.
