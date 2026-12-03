@@ -17,3 +17,6 @@ exploratory-sessions/
 # personal notes kept at the repo root (not part of the project)
 post-linkedin-*.md
 plano-maturidade.md
+
+# Python bytecode (scripts and tests)
+__pycache__/
