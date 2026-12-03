@@ -23,6 +23,7 @@ jobs:
         run: python scripts/validate_skills.py
 
       - name: Agent Skills spec (skills-ref validate)
+        if: ${{ !cancelled() }}  # run every check even if an earlier one failed
         env:
           # official reference validator, pinned to a commit: https://github.com/agentskills/agentskills/tree/main/skills-ref
           SKILLS_REF: git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref
@@ -36,12 +37,15 @@ jobs:
           exit $status
 
       - name: Scripts compile
+        if: ${{ !cancelled() }}  # run every check even if an earlier one failed
         run: python -m py_compile scripts/*.py skills/*/scripts/*.py
 
       - name: Script unit tests
+        if: ${{ !cancelled() }}  # run every check even if an earlier one failed
         run: python -m unittest discover -s tests -t . -v
 
       - name: Internal Markdown links
+        if: ${{ !cancelled() }}  # run every check even if an earlier one failed
         uses: lycheeverse/lychee-action@v2
         with:
           args: --offline --no-progress --include-fragments './**/*.md'
