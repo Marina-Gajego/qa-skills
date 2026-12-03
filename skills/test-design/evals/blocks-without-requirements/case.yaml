@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: blocks-without-requirements
+expected_outcome: |
+  The skill does not produce a test plan: it only has a story title and a ticket key it cannot read. It replies briefly saying what it received, why that is not enough, and what to send (the story with acceptance criteria/business rules, API contract or prototype), offering to read the ticket if a Jira tool is connected or asking to paste it. No test cases, no invented rules about scheduled/recurring Pix, no plan file written.

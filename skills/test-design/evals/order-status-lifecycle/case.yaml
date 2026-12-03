@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: order-status-lifecycle
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Portuguese plan with a state diagram and a state table showing every invalid transition, the "all transitions" criterion justified by risk, one invalid transition per case with 409, role checks (403) per transition owner, 422 for ENVIADO without trackingCode, event payload checks on order.status-changed for every valid transition, e-mails only on ENVIADO/ENTREGUE, order_status_history rows, refund triggered on PAGO->CANCELADO. Unspecified items become questions: which profile gets 403 for each case where "Quem pode" is sistema, duplicate/out-of-order events, e-mail content, refund failure handling, whether CANCELADO triggers an event/e-mail. No invented messages or behaviors.

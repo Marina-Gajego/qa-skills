@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: new-feature-coupon-checkout
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One Markdown test plan in Portuguese for SHOP-214, classified as a new feature. It lists the requirements (RN1-RN8, CA1-CA6) with sources, the UI/API/database interfaces, risks scored likelihood x impact, and a test-type matrix. Technique models are visible: partitions and boundaries for code length (6-12), discount percent (5-50) and cart minimum (R$ 100,00), a decision table for coupon acceptance and a state model for coupon status/validity. Every case has a title and Gherkin with concrete data and cites its source. Gaps are open questions with owners, not assumptions: response for a DISABLED coupon, case sensitivity of the code, what "rápida" means (RN8, architect), what happens to the old coupon's response when replaced, boundaries of validity time. Database postconditions (coupon_usages row, carts.discount/total, nothing persisted on rejection) appear in cases.
