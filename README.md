@@ -61,7 +61,8 @@ qa-skills/
 ├── .mcp.json               # Playwright MCP, loaded by Claude Code when opened here
 ├── docs/
 │   ├── configuration.md    # Language preference (.qa-skills.yaml) and the .qa-skills/ folder
-│   └── mcp-and-tools.md    # MCP servers and tools the skills rely on
+│   ├── mcp-and-tools.md    # MCP servers and tools the skills rely on
+│   └── evals.md            # When and how to run evals locally (never in CI)
 ├── .qa-skills.example.yaml # Preferences template (language)
 ├── .github/
 │   ├── ISSUE_TEMPLATE/     # "Bug report" and "Skill idea" issue templates
