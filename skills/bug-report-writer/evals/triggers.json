@@ -1,0 +1,82 @@
+[
+  {
+    "query": "achei um bug no login do app android: quando erro a senha 3x ele não bloqueia a conta, e pela RN-SEC-04 tinha que bloquear. staging 5.1.0. me ajuda a montar o ticket pro jira?",
+    "should_trigger": true
+  },
+  {
+    "query": "o teste e2e de checkout quebrou de novo no pipeline, colei o output aqui embaixo. escreve isso como bug pra eu jogar no azure devops\n\nError: expect(received).toBe(expected)\nExpected: 'Pedido confirmado'\nReceived: 'Erro ao processar pagamento'",
+    "should_trigger": true
+  },
+  {
+    "query": "Found an issue during regression: uploading a 12MB PDF in the Documents tab shows a spinner forever on Safari 17, works fine on Chrome. Spec DOC-88 says max is 20MB. Can you write it up so I can paste it in Linear?",
+    "should_trigger": true
+  },
+  {
+    "query": "documenta essa falha pra mim: POST /v1/payments retorna 500 quando o campo installments vem 0, payload: {\"amount\": 150.0, \"installments\": 0}. pelo contrato deveria retornar 422",
+    "should_trigger": true
+  },
+  {
+    "query": "encontré un error en el carrito: al quitar un producto el total no se actualiza hasta recargar la página (web, Chrome, ambiente QA). ¿me armas el reporte de bug?",
+    "should_trigger": true
+  },
+  {
+    "query": "terminei a sessão exploratória do módulo de relatórios, seguem as anotações com 3 problemas que achei:\n- filtro de data ignora o dia final\n- export pdf corta a última coluna\n- tooltip em inglês na tela em pt\ntransforma em tickets",
+    "should_trigger": true
+  },
+  {
+    "query": "the dev rejected my ticket saying 'cannot reproduce', all I wrote was 'search broken'. can you rewrite it properly? I searched 'café' with the accent on prod web and got 0 results, without the accent I get 12",
+    "should_trigger": true
+  },
+  {
+    "query": "reporta esse erro: no ios a tela de extrato fica em branco depois que volto do background. aconteceu 4 de 5 vezes, iphone 13, app 2.3.0 em hml",
+    "should_trigger": true
+  },
+  {
+    "query": "tenho esse stack trace do Sentry de produção: NullPointerException at OrderService.calculateDiscount(OrderService.java:118) quando o cupom vem nulo. preciso abrir um bug pro time de backend, consegue escrever?",
+    "should_trigger": true
+  },
+  {
+    "query": "abre uma issue no github pro bug que acabei de testar: o botão Exportar CSV gera arquivo vazio quando a tabela tem mais de 100 linhas, deveria exportar tudo",
+    "should_trigger": true
+  },
+  {
+    "query": "esse teste do playwright é flaky, falha 1 a cada 10 execuções no CI com timeout no getByRole('button', { name: 'Salvar' }). me ajuda a descobrir a causa?",
+    "should_trigger": false
+  },
+  {
+    "query": "escreve casos de teste para o fluxo de recuperação de senha do app, positivos, negativos e de borda",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you fix this bug? TypeError: Cannot read properties of undefined (reading 'map') at ProductList.tsx:42 — it happens when the API returns an empty body",
+    "should_trigger": false
+  },
+  {
+    "query": "monta um relatório de execução da sprint 14 pra mandar pro PO: 120 testes executados, 8 falharam, 3 bugs críticos abertos, 2 bloqueados por ambiente",
+    "should_trigger": false
+  },
+  {
+    "query": "qual a diferença entre severidade e prioridade de bug? to estudando pra certificação CTFL e sempre confundo",
+    "should_trigger": false
+  },
+  {
+    "query": "cria um template de issue de bug report pro meu repositório no github, em .github/ISSUE_TEMPLATE/bug.yml, com campos de ambiente e passos",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Jira has ~300 open bugs. Write me a JQL query that returns all Critical bugs in the Checkout component created in the last 30 days, ordered by priority",
+    "should_trigger": false
+  },
+  {
+    "query": "analisa esse log do kubernetes e me diz o que está causando o CrashLoopBackOff do pod payments-api: OOMKilled, exit code 137, restarts 14",
+    "should_trigger": false
+  },
+  {
+    "query": "escreve os cenários BDD em gherkin para a história LOJA-233 de cálculo de frete por região",
+    "should_trigger": false
+  },
+  {
+    "query": "o bug JIRA-4412 foi corrigido na build 3.5.1, me ajuda a escrever o plano de reteste e o comentário de fechamento do ticket",
+    "should_trigger": false
+  }
+]

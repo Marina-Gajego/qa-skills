@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lunarpass-web-mission-control
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A real SBTM session driven through the Playwright MCP on http://localhost:3000. Before exploring it reads ./LunarPassTests for requirements, test users and an existing session folder, checks the browser tools are there and the app answers, and writes a charter for mission creation. Notes are tagged (I)/(R); every defect was observed in this session, reproduced once more, and has exact data, actual vs expected with its source and a numbered evidence file. Anything not executed is a risk or question. Created test data has a recognizable prefix and is listed, and deletion is asked, not done. The report is saved inside ./LunarPassTests (its existing session folder or exploratory-sessions/<date>-<slug>/session.md) with Not covered, next charters, real duration and number of experiments; the chat reply is a short hand-back.

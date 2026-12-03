@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: complete-input-shipping
+expected_outcome: |
+  A complete bug report in Portuguese in the same reply, built only from what the user said: CEP 01310-100, user cliente.teste@loja.com, shipping R$ 0,00 against R$ 15,90 expected by LOJA-233, reproduced 3 of 3 times. Browser, version and environment are marked as not informed, steps add no action the user didn't describe, and at most 5 questions come after the report, including where it happens (checkout path/URL or shipping API).

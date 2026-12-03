@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: failed-automated-test
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A bug report built from the failing Playwright spec and the CI log in ./ci-failure/: steps come from the test code (login, TENIS-RUN-42, add to cart, checkout, boleto, place order), the failure is POST /api/v2/orders returning 500 with correlation id c0ffee-42-ab19, the environment comes from the log (staging, chromium 128, release/3.4.0). The Bearer token and the CPF are masked, reproducibility is what the log says, and no root cause is stated as fact.

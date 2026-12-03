@@ -1,0 +1,82 @@
+[
+  {
+    "query": "explora a tela de checkout em https://staging.minhaloja.com procurando bugs, tipo sessão exploratória de 30 min",
+    "should_trigger": true
+  },
+  {
+    "query": "faz um teste exploratório no cadastro de clientes do app que tá rodando em localhost:3000, foco em validação de campos",
+    "should_trigger": true
+  },
+  {
+    "query": "hunt for bugs in the signup flow of our web app (http://localhost:5173). Use SBTM and give me a session report",
+    "should_trigger": true
+  },
+  {
+    "query": "caça bugs na API de pedidos em http://localhost:8080/api, tem o openapi em docs/openapi.yaml. quero uma sessão exploratória com charter",
+    "should_trigger": true
+  },
+  {
+    "query": "sessão exploratória no mission control do LunarPass: explora a criação de missões com dados estranhos e me traz o relatório da sessão",
+    "should_trigger": true
+  },
+  {
+    "query": "prueba exploratoria del carrito de compras en nuestro entorno de QA, busca problemas con cantidades y descuentos",
+    "should_trigger": true
+  },
+  {
+    "query": "explora a tela X procurando problemas: a tela de transferências do internet banking em hml, usuário de teste tá no README",
+    "should_trigger": true
+  },
+  {
+    "query": "Here's a charter: Explore the password reset flow with expired and reused links to discover security and usability risks. Run it against our staging site.",
+    "should_trigger": true
+  },
+  {
+    "query": "testa livremente o fluxo de devolução do app web e me diz o que achou de estranho, com evidência",
+    "should_trigger": true
+  },
+  {
+    "query": "quero uma sessão de teste exploratório no endpoint POST /payments da nossa api local, tentando quebrar com valores de borda e payloads malformados",
+    "should_trigger": true
+  },
+  {
+    "query": "achei um bug: aplicando cupom PROMO10 num carrinho de 150 o total fica 150, sem desconto. escreve o bug pra eu abrir no jira",
+    "should_trigger": false
+  },
+  {
+    "query": "monta o plano de teste da história do cupom de desconto, com casos em gherkin e partição de equivalência",
+    "should_trigger": false
+  },
+  {
+    "query": "automatiza o fluxo de checkout com pix no nosso repo playwright, seguindo os page objects que já existem",
+    "should_trigger": false
+  },
+  {
+    "query": "mapeia os seletores da tela de login pra eu criar o page object",
+    "should_trigger": false
+  },
+  {
+    "query": "analisa meu repositório de testes e me explica como os testes são organizados",
+    "should_trigger": false
+  },
+  {
+    "query": "o que é session-based test management? me explica a diferença pra teste ad hoc, tô estudando pra uma entrevista",
+    "should_trigger": false
+  },
+  {
+    "query": "transforma em tickets de bug os 3 defeitos que anotei na sessão exploratória de ontem (notas coladas abaixo), um ticket por defeito",
+    "should_trigger": false
+  },
+  {
+    "query": "revisa esse relatório de sessão exploratória que eu escrevi e melhora a redação",
+    "should_trigger": false
+  },
+  {
+    "query": "faz um teste de carga na api de pedidos com 500 usuários simultâneos",
+    "should_trigger": false
+  },
+  {
+    "query": "roda os testes automatizados do repo e me diz quais falharam",
+    "should_trigger": false
+  }
+]
