@@ -19,7 +19,8 @@ MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_SKILL_LINES = 500
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-ABSOLUTE_PATH_RE = re.compile(r"/Users/|/home/|[A-Za-z]:\\")
+# /Users/<name>/ or /home/<name>/ at the start of a path (not features/Users/...), or C:\
+ABSOLUTE_PATH_RE = re.compile(r"(?<![\w.~-])/(?:Users|home)/[^/\s]+/|(?<![\w])[A-Za-z]:\\")
 REFERENCE_RE = re.compile(r"references/[A-Za-z0-9_./-]*[A-Za-z0-9_/]")
 LABELS_HEADER_RE = re.compile(r"^\|\s*en\s*\|\s*pt-BR\s*\|\s*es\s*\|", re.M)
 # Evals that still point to the author's machine; phase 3.1 of the maturity plan moves them
@@ -33,6 +34,8 @@ KNOWN_ABSOLUTE_PATHS = {
     "skills/test-stack-discovery/evals/serverest-bdd-existing-file",
     "skills/test-stack-discovery/evals/lunarpass-separate-test-repo",
 }
+# written by `claude plugin eval` inside evals/: run output and MCP mocks, not eval cases
+EVAL_TOOL_DIRS = {"results", "mocks"}
 TEXT_EXT = {".md", ".yaml", ".yml", ".json", ".sh", ".py", ".js", ".ts", ".txt", ".feature", ""}
 
 
@@ -157,7 +160,7 @@ def check_evals(root, name, errors):
         return
     for case in sorted(os.listdir(evals_dir)):
         case_dir = os.path.join(evals_dir, case)
-        if not os.path.isdir(case_dir):
+        if not os.path.isdir(case_dir) or case in EVAL_TOOL_DIRS:
             continue
         rel = f"skills/{name}/evals/{case}"
         for required in ("prompt.md", "case.yaml"):
@@ -175,10 +178,37 @@ def check_evals(root, name, errors):
                 errors.append(f"{rel}/case.yaml: no `expected_outcome`")
 
 
+def check_triggers(root, name, errors):
+    """evals/triggers.json: skill-creator trigger eval, a list of {"query", "should_trigger"}."""
+    path = os.path.join(root, "skills", name, "evals", "triggers.json")
+    if not os.path.isfile(path):
+        return
+    rel = f"skills/{name}/evals/triggers.json"
+    try:
+        items = json.load(open(path, encoding="utf-8"))
+    except ValueError as e:
+        errors.append(f"{rel}: invalid JSON ({e})")
+        return
+    if not isinstance(items, list) or not items:
+        errors.append(f"{rel}: must be a non-empty list of {{\"query\", \"should_trigger\"}}")
+        return
+    for i, item in enumerate(items):
+        if not (isinstance(item, dict) and isinstance(item.get("query"), str) and item["query"].strip()
+                and isinstance(item.get("should_trigger"), bool)):
+            errors.append(f"{rel}: item {i} needs a non-empty `query` and a boolean `should_trigger`")
+    queries = [i.get("query") for i in items if isinstance(i, dict)]
+    if len(set(queries)) != len(queries):
+        errors.append(f"{rel}: duplicated queries")
+    positives = sum(1 for i in items if isinstance(i, dict) and i.get("should_trigger") is True)
+    if positives == 0 or positives == len(items):
+        errors.append(f"{rel}: needs both should_trigger true and false cases")
+
+
 def check_absolute_paths(root, name, errors, warnings):
     evals_dir = os.path.join(root, "skills", name, "evals")
     for dirpath, dirnames, filenames in os.walk(evals_dir):
-        dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+        dirnames[:] = [d for d in dirnames if not d.startswith(".")
+                       and not (dirpath == evals_dir and d in EVAL_TOOL_DIRS)]
         for f in filenames:
             if os.path.splitext(f)[1] not in TEXT_EXT:
                 continue
@@ -202,6 +232,7 @@ def main():
     for name in skills:
         check_skill(root, name, errors)
         check_evals(root, name, errors)
+        check_triggers(root, name, errors)
         check_absolute_paths(root, name, errors, warnings)
     check_symlinks(root, skills, errors)
     for w in warnings:

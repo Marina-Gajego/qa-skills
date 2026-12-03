@@ -106,8 +106,32 @@ class ValidateSkillsTest(unittest.TestCase):
         self.assertIn("name `other` differs from the folder name `happy-path`", result.stdout)
         self.assertIn("no `expected_outcome`", result.stdout)
 
+    def test_relative_paths_with_a_users_folder_are_not_absolute(self):
+        write(self.base, "skills/demo-skill/evals/happy-path/prompt.md",
+              "see src/test/resources/features/Users/SR01.feature and `services/Users/Get.java`\n")
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_plugin_eval_results_folder_is_not_a_case(self):
+        write(self.base, "skills/demo-skill/evals/results/2026-12-03/aggregate-result.json", "{}\n")
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_triggers_json(self):
+        path = "skills/demo-skill/evals/triggers.json"
+        write(self.base, path, '[{"query": "a", "should_trigger": true}, {"query": "b", "should_trigger": false}]')
+        self.assertEqual(self.validate().returncode, 0)
+        write(self.base, path, '[{"query": "a", "should_trigger": true}]')
+        self.assert_error("needs both should_trigger true and false cases")
+        write(self.base, path, '[{"query": "a", "should_trigger": "yes"}, {"query": "b", "should_trigger": false}]')
+        self.assert_error("item 0 needs a non-empty `query` and a boolean `should_trigger`")
+        write(self.base, path, '[{"query": "a", "should_trigger": true}, {"query": "a", "should_trigger": false}]')
+        self.assert_error("duplicated queries")
+        write(self.base, path, "[oops")
+        self.assert_error("invalid JSON")
+
     def test_absolute_paths_in_evals(self):
-        for path in ("/Users/ana/repo", "/home/ana/repo", "C:\\Users\\ana\\repo"):
+        for path in ("/Users/ana/repo", "/home/ana/repo", "C:\\Users\\ana\\repo", "`/Users/ana/x`"):
             with self.subTest(path=path):
                 write(self.base, "skills/demo-skill/evals/happy-path/prompt.md", f"no meu repo {path} automatiza\n")
                 self.assert_error("prompt.md:1: machine-specific absolute path")

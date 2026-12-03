@@ -5,8 +5,9 @@
 .env
 node_modules/
 
-# skill-creator eval workspaces
+# skill-creator eval workspaces and `claude plugin eval` run output
 *-workspace/
+skills/*/evals/results/
 
 # local bug reports saved by bug-report-writer (may contain project data)
 bug-reports/
