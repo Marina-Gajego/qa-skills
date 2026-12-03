@@ -1,0 +1,29 @@
+{
+  "name": "qa-skills",
+  "owner": {
+    "name": "Marina Gajego",
+    "url": "https://github.com/Marina-Gajego"
+  },
+  "metadata": {
+    "description": "Agent Skills for QA engineers: test design, test automation the team's way, exploratory testing and bug reports"
+  },
+  "plugins": [
+    {
+      "name": "qa-skills",
+      "description": "QA skills: test-stack-discovery, test-design, test-automation, exploratory-testing and bug-report-writer",
+      "source": "./",
+      "strict": false,
+      "homepage": "https://github.com/Marina-Gajego/qa-skills",
+      "repository": "https://github.com/Marina-Gajego/qa-skills",
+      "license": "MIT",
+      "keywords": ["qa", "testing", "test-automation", "exploratory-testing", "bug-report", "test-design"],
+      "skills": [
+        "./skills/test-stack-discovery",
+        "./skills/test-design",
+        "./skills/test-automation",
+        "./skills/exploratory-testing",
+        "./skills/bug-report-writer"
+      ]
+    }
+  ]
+}
