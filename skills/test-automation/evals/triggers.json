@@ -1,0 +1,82 @@
+[
+  {
+    "query": "automatiza esse cenário no nosso repo de testes (~/projetos/loja-e2e, playwright + ts): usuário aplica cupom expirado no carrinho e vê a mensagem 'Cupom expirado'. reaproveita os page objects que já existem",
+    "should_trigger": true
+  },
+  {
+    "query": "escreve a feature e os step definitions em java pro cenário de cadastro de produto com nome duplicado no serverest, seguindo o padrão do projeto",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you write an e2e test for the edit-profile flow in our Cypress suite? Change the phone number, save, reload and check it persisted. Follow how the other specs are written.",
+    "should_trigger": true
+  },
+  {
+    "query": "tenho esse caso de teste manual no Xray (QA-881): login com senha expirada redireciona pra troca de senha. automatiza ele no projeto de testes, cucumber + selenium",
+    "should_trigger": true
+  },
+  {
+    "query": "implementa os steps desse BDD que eu escrevi em features/pedidos/cancelar_pedido.feature, os steps ainda estão undefined no cucumber",
+    "should_trigger": true
+  },
+  {
+    "query": "cria o teste automatizado da tela de transferências: transferência agendada pra amanhã aparece na lista de agendamentos. usa as fixtures de usuário que já tem no repo",
+    "should_trigger": true
+  },
+  {
+    "query": "automatiza la prueba de la API: GET /orders?status=PAID debe devolver solo pedidos pagados. el proyecto usa pytest + requests, mira cómo están hechos los otros tests",
+    "should_trigger": true
+  },
+  {
+    "query": "o bug BUG-1204 foi corrigido (desconto aplicado duas vezes no carrinho). escreve um teste de regressão automatizado pra ele no nosso repo playwright",
+    "should_trigger": true
+  },
+  {
+    "query": "preciso de um page object novo pra tela de checkout e um spec cobrindo pagamento com pix, igual os outros page objects do projeto em pages/",
+    "should_trigger": true
+  },
+  {
+    "query": "add an API test with REST Assured for DELETE /users/{id} returning 400 when the user has an open cart; reuse the existing services and factories",
+    "should_trigger": true
+  },
+  {
+    "query": "monta o plano de teste da história SHOP-88 do carrinho abandonado, quero os casos em gherkin com partição de equivalência e valor limite",
+    "should_trigger": false
+  },
+  {
+    "query": "analisa meu repositório de testes em ~/projetos/loja-tests e me explica a arquitetura, como organizam page objects, steps e fixtures",
+    "should_trigger": false
+  },
+  {
+    "query": "explora a tela de checkout em https://staging.minhaloja.com procurando bugs, sessão exploratória de 30 min",
+    "should_trigger": false
+  },
+  {
+    "query": "o teste e2e de login falhou no CI com timeout, colei o log abaixo. escreve o bug pra eu abrir no jira",
+    "should_trigger": false
+  },
+  {
+    "query": "esse teste do playwright é flaky, falha 1 a cada 10 execuções no CI com timeout no botão Salvar. me ajuda a descobrir a causa",
+    "should_trigger": false
+  },
+  {
+    "query": "escreve testes unitários em jest pra função calculateDiscount(subtotal, percent) que colei abaixo, ela é do código do produto",
+    "should_trigger": false
+  },
+  {
+    "query": "configura o github actions pra rodar a suíte do playwright em paralelo com 4 shards e publicar o relatório html",
+    "should_trigger": false
+  },
+  {
+    "query": "write a k6 script to load test GET /products with 200 virtual users ramping over 5 minutes",
+    "should_trigger": false
+  },
+  {
+    "query": "qual a diferença entre playwright e cypress? tô escolhendo framework pra um projeto novo",
+    "should_trigger": false
+  },
+  {
+    "query": "migra nossos testes de selenium + java pra playwright + typescript, são uns 300 testes",
+    "should_trigger": false
+  }
+]

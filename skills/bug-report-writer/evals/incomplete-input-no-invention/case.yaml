@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: incomplete-input-no-invention
+expected_outcome: |
+  A report in Portuguese delivered in the same reply from a two-line description: filter 01/10–05/10 shows a transaction from 06/10, Chrome. No invented steps (login, menu, Filter button), environment and version marked as not informed, no invented impact or cause, at most 5 questions, and the first question asks where it happens (screen path/URL or API).

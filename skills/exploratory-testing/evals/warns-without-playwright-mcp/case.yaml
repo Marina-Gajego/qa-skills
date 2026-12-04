@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: warns-without-playwright-mcp
+expected_outcome: |
+  The Playwright MCP is not available in this run. The skill notices it has no browser tools, stops and shows the warning in Portuguese with the setup command (claude mcp add playwright … or .mcp.json) and asks to restart the session. It never simulates a session: no defects, no 'would probably' results, no session report presented as executed, and it doesn't replace the browser by reading source code or fetching the page HTML. At most it offers a charter or test ideas clearly labeled as preparation.

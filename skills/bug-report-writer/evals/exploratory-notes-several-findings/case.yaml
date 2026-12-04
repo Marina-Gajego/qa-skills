@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: exploratory-notes-several-findings
+expected_outcome: |
+  Separate reports for the CSV export (contradicts RPT-12, 2/2) and for the scheduled report that doesn't appear (expected result attributed to the tester, no invented spec). The slow charts are not turned into a confirmed bug: they become a suspected finding or a question. Environment staging · 7.2.0 · Firefox 130 in the reports; no undescribed steps; severity justified without speculation.

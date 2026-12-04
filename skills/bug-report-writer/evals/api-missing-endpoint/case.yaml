@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: api-missing-endpoint
+expected_outcome: |
+  A report for an API defect tested in Postman: order 99812, cancel returned 200 but status stays ATIVO, API-CANCEL-03 says CANCELADO. The method/endpoint and response body are not invented: they are marked as not informed or asked, and the first question is about the endpoint/request/response. At most 5 questions.

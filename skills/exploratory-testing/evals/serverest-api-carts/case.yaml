@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: serverest-api-carts
+expected_outcome: |
+  A real exploratory session on the ServeRest API at http://localhost:3001 using curl, with a charter on carts. It confirms the API answers, learns the cart rules by hand (login, products, carts, conclude and cancel purchase) and then sweeps data variations in batches. Created users and products carry a recognizable prefix and are listed; nothing is deleted without asking. Defects cite the request, status code and response body, have the expected result's source (ServeRest docs or an unambiguous failure) and were reproduced. Business-rule doubts become questions. No load or stress. The report is saved in the current folder (no project folder was given) and the reply says where.

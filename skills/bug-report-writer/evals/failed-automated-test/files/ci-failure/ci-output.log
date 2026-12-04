@@ -1,0 +1,24 @@
+[ci] job: e2e-regression  pipeline #8812  branch: release/3.4.0
+[ci] BASE_URL=https://staging.lojateste.com.br
+[ci] browser: chromium 128.0.6613.18 (headless)
+
+Running 1 test using 1 worker
+  ✘  cart-checkout.spec.ts:3:5 › cliente finaliza pedido com boleto (12.4s)
+
+  Error: Timed out 5000ms waiting for expect(locator).toBeVisible()
+  Locator: getByTestId('order-confirmation')
+  Expected: visible
+  Received: <element(s) not found>
+
+  Network (last failed request):
+  POST https://staging.lojateste.com.br/api/v2/orders  -> 500 Internal Server Error
+  Request headers:
+    Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4ODIxIn0.Zx9kQ2mT7vLpR4sWq1
+    X-Correlation-Id: c0ffee-42-ab19
+  Request body:
+    {"paymentMethod":"BOLETO","customer":{"name":"Comprador QA","cpf":"529.982.247-25"},"items":[{"sku":"TENIS-RUN-42","qty":1}]}
+  Response body:
+    {"error":"INTERNAL_ERROR","message":"Unexpected error while generating boleto","traceId":"9b1e77d0"}
+
+  1 failed
+  retries: 2/2 failed

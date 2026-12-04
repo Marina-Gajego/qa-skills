@@ -1,0 +1,22 @@
+[
+ {"query": "tenho essa história no jira (colei abaixo) sobre limite de crédito pra cliente PJ, me ajuda a pensar em todos os cenários de teste antes da refinamento de amanhã? quero partição de equivalência e valor limite\n\nComo gerente de conta quero definir limite de crédito entre R$ 1.000 e R$ 500.000 para clientes PJ com CNPJ ativo...", "should_trigger": true},
+ {"query": "monta o plano de teste da CR-104 que muda o cálculo do frete (docs/CR-104-frete.md), quero saber o que muda, o que pode quebrar e os casos em gherkin", "should_trigger": true},
+ {"query": "We're adding a refund endpoint POST /orders/{id}/refunds — spec is in specs/refunds.yaml and the story in docs/refunds.md. Can you design the test cases covering API, DB and the admin screen? decision table for the refund rules please", "should_trigger": true},
+ {"query": "quais cenários eu deveria testar nessa alteração do cadastro de endereço? o PO mandou os critérios de aceite: CEP obrigatório, número opcional, complemento até 60 caracteres", "should_trigger": true},
+ {"query": "preciso da cobertura de testes planejada pra epic de assinatura recorrente, tem PRD em docs/prd-assinaturas.md e o diagrama de estados da assinatura no confluence que eu colei aqui. quero riscos priorizados também", "should_trigger": true},
+ {"query": "diseña los casos de prueba para esta historia de usuario de transferencias entre cuentas, con análisis de valores límite y tabla de decisión. Te paso los criterios de aceptación abajo", "should_trigger": true},
+ {"query": "faz o test design da história SHOP-88 (arquivo historia-carrinho-abandonado.md), cobrindo tela, api e o que tem que gravar no banco", "should_trigger": true},
+ {"query": "o dev vai começar a feature de cupom semana que vem, quero levantar os casos de teste antes pra levar pro 3 amigos. a spec tá em docs/cupom.md, aplica as técnicas de teste e me diz o que tá ambíguo", "should_trigger": true},
+ {"query": "can you write a test plan for this user story? As a customer I want to schedule a delivery window between 8am and 8pm, at least 24h in advance, max 3 reschedules... (full AC below)", "should_trigger": true},
+ {"query": "plano de teste dessa US de login com MFA por SMS, os critérios estão no arquivo us-mfa.md. preciso pensar em segurança e performance também", "should_trigger": true},
+ {"query": "automatiza esse cenário no nosso repo de testes: quando o cliente aplica cupom expirado a API retorna 422 com 'Cupom expirado'. usa os steps que já existem", "should_trigger": false},
+ {"query": "escreve a feature e os step definitions em java pro cenário de cadastro de produto duplicado no serverest, seguindo o padrão do projeto", "should_trigger": false},
+ {"query": "explora a tela de checkout em https://staging.minhaloja.com procurando bugs, tipo sessão exploratória de 30 min", "should_trigger": false},
+ {"query": "achei um bug: aplicando cupom PROMO10 num carrinho de 150 o total fica 150 ainda, sem desconto. print em anexo. escreve o bug pra eu abrir no jira", "should_trigger": false},
+ {"query": "analisa meu repositório de testes em ~/projetos/loja-tests e me explica como eles organizam page objects e features", "should_trigger": false},
+ {"query": "só revisa essa história e me aponta as ambiguidades e perguntas pro PO, não quero casos de teste nem plano, é só pra refinamento", "should_trigger": false},
+ {"query": "escreve testes unitários em jest pra essa função calculateDiscount(subtotal, percent) que eu colei abaixo", "should_trigger": false},
+ {"query": "write a k6 script to load test GET /products with 200 virtual users ramping over 5 minutes", "should_trigger": false},
+ {"query": "resume o resultado da regressão da sprint 42 pro report dos stakeholders: 312 casos, 298 passaram, 9 falharam, 5 bloqueados", "should_trigger": false},
+ {"query": "gera 50 registros de massa de teste de clientes com CPF válido, nome, email e data de nascimento em csv", "should_trigger": false}
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "analisa meu repositório de testes em ~/projetos/loja-tests e me explica a arquitetura, como organizam page objects, steps e fixtures",
+    "should_trigger": true
+  },
+  {
+    "query": "entende meu projeto de testes antes de qualquer coisa: stack, como roda, padrões, convenções. depois vou pedir pra criar testes novos",
+    "should_trigger": true
+  },
+  {
+    "query": "mapeia a stack e a arquitetura da automação desse repo (cucumber + rest assured), quero que fique documentado pra outros agentes usarem",
+    "should_trigger": true
+  },
+  {
+    "query": "I just joined the QA team. Can you study our test repo and tell me how tests are written here — naming, selectors, how they handle test data and auth?",
+    "should_trigger": true
+  },
+  {
+    "query": "como esse repo de testes funciona? quais suítes tem, como rodo cada uma e onde ficam os dados de teste",
+    "should_trigger": true
+  },
+  {
+    "query": "analiza mi repositorio de pruebas (robot framework) y documenta los patrones que usamos para que la IA escriba pruebas igual que nosotros",
+    "should_trigger": true
+  },
+  {
+    "query": "adicionei a pasta do repo de testes e2e no workspace, separado do produto. aprende as convenções do time e grava em algum lugar pra reaproveitar",
+    "should_trigger": true
+  },
+  {
+    "query": "faz um onboarding do projeto de automação pra mim: estrutura de pastas, padrão de page object, como os cenários gherkin viram step definitions e o que é regra do time",
+    "should_trigger": true
+  },
+  {
+    "query": "our .qa-skills files are from two months ago and the suite changed a lot since; re-run the discovery and update what changed",
+    "should_trigger": true
+  },
+  {
+    "query": "quero saber se a nossa automação segue mesmo POM e OOP ou se tá tudo misturado, com exemplos de arquivo e linha",
+    "should_trigger": true
+  },
+  {
+    "query": "automatiza esse cenário no nosso repo de testes: quando o cliente aplica cupom expirado a API retorna 422. usa os steps que já existem",
+    "should_trigger": false
+  },
+  {
+    "query": "monta o plano de teste da CR-104 que muda o cálculo do frete, com os casos em gherkin",
+    "should_trigger": false
+  },
+  {
+    "query": "explora a API de pedidos em http://localhost:8080 procurando falhas, foco em autorização",
+    "should_trigger": false
+  },
+  {
+    "query": "revisa esse PR do repositório de testes e me diz se os testes novos estão bons",
+    "should_trigger": false
+  },
+  {
+    "query": "analisa o código do backend em ~/projetos/loja-api e me explica a arquitetura de microserviços",
+    "should_trigger": false
+  },
+  {
+    "query": "roda a suíte de regressão e me diz quantos testes passaram",
+    "should_trigger": false
+  },
+  {
+    "query": "esse teste do cypress falha só no CI, colei o log. o que pode ser?",
+    "should_trigger": false
+  },
+  {
+    "query": "escreve o bug: o relatório de testes do allure não abre no jenkins desde ontem",
+    "should_trigger": false
+  },
+  {
+    "query": "compara cucumber e karate pra testes de api, prós e contras",
+    "should_trigger": false
+  },
+  {
+    "query": "cria um README pro nosso repositório de testes explicando como instalar e rodar",
+    "should_trigger": false
+  }
+]
