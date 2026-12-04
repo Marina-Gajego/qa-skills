@@ -8,7 +8,7 @@ There are no version tags yet. Until the first one, entries are grouped by date.
 
 ### Added
 - Install as a Claude Code plugin: `.claude-plugin/marketplace.json` lists the five skills (`/plugin install qa-skills --marketplace Marina-Gajego/qa-skills`).
-- `CHANGELOG.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) and `SECURITY.md`.
+- `CHANGELOG.md` and `SECURITY.md`.
 - Pull request template with the CONTRIBUTING checklist (#6).
 - Static CI with no agent and no API key: repository rules (`scripts/validate_skills.py`), the official `skills-ref validate`, unit tests of the helper scripts and an internal link check (#7).
 - Reproducible evals: the cases that pointed to a local path now clone public test repos at a fixed commit (#8).

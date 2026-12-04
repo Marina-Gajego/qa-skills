@@ -2,7 +2,7 @@
 
 Thanks for your interest in improving **QA Skills**!
 
-By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems go through a private report, not an issue: see [SECURITY.md](SECURITY.md).
+Security problems go through a private report, not an issue: see [SECURITY.md](SECURITY.md).
 
 ## Reporting a problem
 Something didn't work as expected? Open an issue using the **Bug report** template. Tell us which skill and AI tool you used, what you asked, what you expected and what happened.

@@ -68,7 +68,6 @@ qa-skills/
 │   ├── workflows/          # validate.yml: static CI (no agent, no API key)
 │   └── pull_request_template.md
 ├── CHANGELOG.md
-├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 └── LICENSE
