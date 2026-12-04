@@ -2,6 +2,8 @@
 
 Thanks for your interest in improving **QA Skills**!
 
+Security problems go through a private report, not an issue: see [SECURITY.md](SECURITY.md).
+
 ## Reporting a problem
 Something didn't work as expected? Open an issue using the **Bug report** template. Tell us which skill and AI tool you used, what you asked, what you expected and what happened.
 
@@ -31,7 +33,8 @@ Typos, unclear wording and broken links don't need an example or a prior issue â
     python3 -m unittest discover -s tests -t .    # unit tests of the helper scripts
     ```
     CI also runs the official [`skills-ref validate`](https://github.com/agentskills/agentskills/tree/main/skills-ref) on each skill and checks internal Markdown links. Evals that need an agent are never run in CI: run them locally.
-11. Open a pull request (fork the repo, create a branch, push, and open the PR against the default branch) with an example of the skill in action (prompt + result).
+11. Add a line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) saying what changed for users.
+12. Open a pull request (fork the repo, create a branch, push, and open the PR against the default branch) with an example of the skill in action (prompt + result).
 
 ## Guidelines
 - **One skill, one job.** Keep each skill focused on a single QA practice.

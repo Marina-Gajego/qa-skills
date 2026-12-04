@@ -4,7 +4,7 @@
 
 Instead of a library of code, this repository is made of **know-how**: each skill packages a QA practice so an AI agent can execute it consistently, using MCP servers and the tools your team already uses along the way.
 
-**Status:** 🚧 Early stage — five skills available today, more being added over time.
+**Status:** five skills available today, more being added over time.
 
 ---
 
@@ -57,6 +57,7 @@ qa-skills/
 ├── scripts/                # validate_skills.py: repository rules checked in CI
 ├── tests/                  # Unit tests of the helper scripts and the validator (unittest)
 ├── .claude/skills/         # Symlinks to skills/, so Claude Code loads them when opened here
+├── .claude-plugin/         # marketplace.json: install all skills as a Claude Code plugin
 ├── .mcp.json               # Playwright MCP, loaded by Claude Code when opened here
 ├── docs/
 │   ├── configuration.md    # Language preference (.qa-skills.yaml) and the .qa-skills/ folder
@@ -66,7 +67,9 @@ qa-skills/
 │   ├── ISSUE_TEMPLATE/     # "Bug report" and "Skill idea" issue templates
 │   ├── workflows/          # validate.yml: static CI (no agent, no API key)
 │   └── pull_request_template.md
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
+├── SECURITY.md
 └── LICENSE
 ```
 
@@ -74,11 +77,17 @@ Skills follow the open **Agent Skills** format (a folder with a `SKILL.md` conta
 
 ## 🚀 Using a skill
 
-1. Copy (or symlink) the skill folder into your agent's skills directory — for example `~/.claude/skills/` for Claude Code. To install all of them at once:
-   ```bash
-   for s in /path/to/qa-skills/skills/*/; do ln -s "$s" ~/.claude/skills/; done
-   ```
-   Or just open Claude Code inside this repository: the skills (`.claude/skills/`) and the Playwright MCP (`.mcp.json`) are already wired up.
+1. Install the skills:
+   - **Claude Code, as a plugin:** this repository is a plugin marketplace. Inside Claude Code run:
+     ```
+     /plugin install qa-skills --marketplace Marina-Gajego/qa-skills
+     ```
+     On versions that don't accept `--marketplace`, add the marketplace first: `/plugin marketplace add Marina-Gajego/qa-skills`, then `/plugin install qa-skills@qa-skills`. Plugin skills are called with the plugin prefix, e.g. `/qa-skills:test-design`. Update with `/plugin marketplace update qa-skills`.
+   - **Any agent that reads Agent Skills:** copy (or symlink) the skill folder into the agent's skills directory — for example `~/.claude/skills/` for Claude Code. To install all of them at once:
+     ```bash
+     for s in /path/to/qa-skills/skills/*/; do ln -s "$s" ~/.claude/skills/; done
+     ```
+   - Or just open Claude Code inside this repository: the skills (`.claude/skills/`) and the Playwright MCP (`.mcp.json`) are already wired up.
 2. Ask the agent for the task in natural language (e.g. *"run an exploratory session on the checkout flow"*). The agent loads the skill automatically based on its description.
    **To be sure the skill runs, call it by name.** Agents load a skill on their own only when they think they need help. For tasks they believe they can answer directly — planning tests for a story is the clearest case — they often reply inline and skip the skill, losing its gate, techniques and open questions. In Claude Code, type the slash command (`/test-design PED-310-status.md`) or name it in the request (*"use the test-design skill to plan the tests for docs/PED-310.md"*).
 3. Point the agent at what you want to work on: open your project folder together with the skill (in Claude Code, start in your project or run `/add-dir <path>`), or just give it a URL. This repository never contains your stack — each skill discovers your project's setup on its own.
