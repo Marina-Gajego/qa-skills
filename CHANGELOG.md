@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions will follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-There are no version tags yet. Until the first one, entries are grouped by date. When the first version is tagged, the **Unreleased** section becomes that version.
+There are no version tags yet. Until the first one, entries are grouped by the date the pull request was merged, in Brasília time (UTC−3). When the first version is tagged, the **Unreleased** section becomes that version.
 
 ## [Unreleased]
 
@@ -35,7 +35,7 @@ There are no version tags yet. Until the first one, entries are grouped by date.
 ### Changed
 - Docs on how the skills fit together, repository layout and contributing steps (#4).
 
-## 2026-10-25
+## 2026-10-26
 
 ### Changed
 - `test-stack-discovery` runs in focused sessions that each write one file in `.qa-skills/` (#2).
