@@ -2,11 +2,13 @@
 
 Evals check how a skill behaves ("did it reuse the step?", "did it block without a requirement?"), so they need an agent and an LLM. **They never run in CI.** The pipeline only runs static checks (see [CONTRIBUTING](../CONTRIBUTING.md)). You run the evals on your machine and commit the results, so anyone reading the README can check the numbers.
 
-| What | Where it runs | Needs an agent? | Cost |
+| What | Where it runs | Needs an agent? | Time |
 |---|---|---|---|
-| Static checks + script tests | GitHub Actions, every push and PR | no | free |
-| Trigger evals (`evals/triggers.json`) | your machine, when a `description` changes | yes | low |
-| Behavior evals (`evals/<case>/`) | your machine, when a skill changes and before a release | yes | a few minutes to ~30 min per case |
+| Static checks + script tests | GitHub Actions, every pull request and push to `main` | no | under a minute |
+| Trigger evals (`evals/triggers.json`) | your machine, when a `description` changes | yes | a few minutes per skill |
+| Behavior evals (`evals/<case>/`) | your machine, when a skill changes and before a release | yes | under a minute to ~30 min per case |
+
+Evals that need an agent use the tokens of your own Claude account or API key.
 
 ## When to run
 
@@ -20,9 +22,10 @@ Only the skill you changed. Each skill's `evals/README.md` lists its cases, thei
 
 ```bash
 # behavior evals of one skill (add --case <name> to run one case)
-claude plugin eval skills/<skill> --scaffold --allow-tools Bash Write Edit --runs 1
+claude plugin eval skills/<skill> --no-publish --scaffold --allow-tools Bash Write Edit --runs 1
 ```
 
+- `--no-publish` keeps the HTML report on your machine. Without it, `claude plugin eval` publishes the report to claude.ai when your account supports it, and the report includes the files the run worked on. Some eval inputs can't be redistributed (the LunarPass app is a course package).
 - `--scaffold` runs each case's `place-files.sh`. Those scripts copy fixtures or clone public repos at a fixed commit, so read them before the first run.
 - Results go to `skills/<skill>/evals/results/`, which git ignores.
 - When the target resolves as a plugin, `claude plugin eval` also runs a baseline without it (`--ablation with-without`). The with/without difference is the most convincing number to publish.
