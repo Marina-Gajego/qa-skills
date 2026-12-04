@@ -64,6 +64,34 @@ class ValidateSkillsTest(unittest.TestCase):
                                "description: Does one QA job: a demo."))
         self.assert_error("`description` contains `: ` or ` #` without quotes")
 
+    def test_unquoted_colon_on_a_continuation_line_is_invalid_yaml(self):
+        write(self.base, "skills/demo-skill/SKILL.md",
+              SKILL_MD.replace("""description: 'Does one QA job: a demo. Use whenever the user''s request says "demo".'""",
+                               "description: Does one QA job\n  for example: a demo."))
+        self.assert_error("`description` contains `: ` or ` #` without quotes")
+
+    def test_multi_line_plain_description_without_colon_is_valid(self):
+        write(self.base, "skills/demo-skill/SKILL.md",
+              SKILL_MD.replace("""description: 'Does one QA job: a demo. Use whenever the user''s request says "demo".'""",
+                               "description: Does one QA job\n  for a demo."))
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_name_not_kebab_case(self):
+        for bad in ("Demo_Skill", "demo--skill", "-demo"):
+            with self.subTest(name=bad):
+                os.rename(os.path.join(self.base, "skills/demo-skill"), os.path.join(self.base, "skills", bad))
+                os.remove(os.path.join(self.base, ".claude/skills/demo-skill"))
+                write(self.base, f"skills/{bad}/SKILL.md", SKILL_MD.replace("name: demo-skill", f"name: {bad}"))
+                self.assert_error(f"name `{bad}` is not kebab-case")
+                self.tearDown()
+                self.setUp()
+
+    def test_name_over_64_characters(self):
+        long_name = "a" * 65
+        write(self.base, "skills/demo-skill/SKILL.md", SKILL_MD.replace("name: demo-skill", f"name: {long_name}"))
+        self.assert_error("name has 65 characters (max 64)")
+
     def test_name_differs_from_folder(self):
         write(self.base, "skills/demo-skill/SKILL.md", SKILL_MD.replace("name: demo-skill", "name: demo"))
         self.assert_error("name `demo` differs from the folder name `demo-skill`")
@@ -135,6 +163,13 @@ class ValidateSkillsTest(unittest.TestCase):
             with self.subTest(path=path):
                 write(self.base, "skills/demo-skill/evals/happy-path/prompt.md", f"no meu repo {path} automatiza\n")
                 self.assert_error("prompt.md:1: machine-specific absolute path")
+
+    def test_absolute_paths_outside_evals(self):
+        write(self.base, "skills/demo-skill/references/guide.md", "clone into /Users/ana/repo\n")
+        self.assert_error("references/guide.md:1: machine-specific absolute path")
+        write(self.base, "skills/demo-skill/references/guide.md", "# Guide\n")
+        write(self.base, "skills/demo-skill/SKILL.md", SKILL_MD + "Run from /home/ana/repo.\n")
+        self.assert_error("SKILL.md:")
 
 
 if __name__ == "__main__":

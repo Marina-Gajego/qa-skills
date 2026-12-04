@@ -78,12 +78,17 @@ def parse_frontmatter(text):
             joiner = "\n" if value[0] == "|" else " "
             data[key] = joiner.join(block).strip()
         else:
-            if value[:1] not in ("'", '"') and (": " in value or " #" in value):
-                data.setdefault("_invalid", []).append(key)
+            plain = value[:1] not in ("'", '"')
+            invalid = plain and (": " in value or " #" in value)
             # plain or quoted scalars may continue on indented lines
             while i < len(lines) and lines[i].startswith((" ", "\t")):
-                value += " " + lines[i].strip()
+                part = lines[i].strip()
+                invalid = invalid or (plain and (": " in part or part.endswith(":") or part.startswith("#")
+                                                 or " #" in part))
+                value += " " + part
                 i += 1
+            if invalid:
+                data.setdefault("_invalid", []).append(key)
             data[key] = unquote(value)
     return data
 
@@ -205,9 +210,11 @@ def check_triggers(root, name, errors):
 
 
 def check_absolute_paths(root, name, errors, warnings):
-    evals_dir = os.path.join(root, "skills", name, "evals")
-    for dirpath, dirnames, filenames in os.walk(evals_dir):
-        dirnames[:] = [d for d in dirnames if not d.startswith(".")
+    """Every text file of the skill (SKILL.md, references/, scripts/, evals/), not only evals."""
+    skill_dir = os.path.join(root, "skills", name)
+    evals_dir = os.path.join(skill_dir, "evals")
+    for dirpath, dirnames, filenames in os.walk(skill_dir):
+        dirnames[:] = [d for d in dirnames if not d.startswith(".") and d != "__pycache__"
                        and not (dirpath == evals_dir and d in EVAL_TOOL_DIRS)]
         for f in filenames:
             if os.path.splitext(f)[1] not in TEXT_EXT:
@@ -221,7 +228,7 @@ def check_absolute_paths(root, name, errors, warnings):
             for n, line in enumerate(lines, 1):
                 if ABSOLUTE_PATH_RE.search(line):
                     case = "/".join(rel.split(os.sep)[:4])
-                    (warnings if case in KNOWN_ABSOLUTE_PATHS else errors).append(f"{rel}:{n}: machine-specific absolute path; use a path relative to the eval")
+                    (warnings if case in KNOWN_ABSOLUTE_PATHS else errors).append(f"{rel}:{n}: machine-specific absolute path; use a relative path")
 
 
 def main():

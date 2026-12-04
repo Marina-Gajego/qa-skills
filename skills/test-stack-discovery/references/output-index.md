@@ -82,8 +82,8 @@ Test cases are code-only, titled in Portuguese with the Jira key prefix. Biggest
 ## Repositories
 | Role | Location | Evidence |
 |---|---|---|
-| Test repo | /home/ana/work/shop-tests · test module(s): `tests/` | `playwright.config.ts:8` |
-| Product repo | /home/ana/work/shop — paired: sibling folder, baseURL port 3000 = `next dev -p 3000` | `playwright.config.ts:14`, `product:package.json:9` |
+| Test repo | ~/work/shop-tests · test module(s): `tests/` | `playwright.config.ts:8` |
+| Product repo | ~/work/shop — paired: sibling folder, baseURL port 3000 = `next dev -p 3000` | `playwright.config.ts:14`, `product:package.json:9` |
 
 ## Coverage map
 | Area | Suites | Tests | Evidence |
