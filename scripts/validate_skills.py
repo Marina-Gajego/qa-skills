@@ -23,17 +23,6 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 ABSOLUTE_PATH_RE = re.compile(r"(?<![\w.~-])/(?:Users|home)/[^/\s]+/|(?<![\w])[A-Za-z]:\\")
 REFERENCE_RE = re.compile(r"references/[A-Za-z0-9_./-]*[A-Za-z0-9_/]")
 LABELS_HEADER_RE = re.compile(r"^\|\s*en\s*\|\s*pt-BR\s*\|\s*es\s*\|", re.M)
-# Evals that still point to the author's machine; phase 3.1 of the maturity plan moves them
-# to a clone made by a setup script. Reported as warnings until then; remove entries as they are fixed.
-KNOWN_ABSOLUTE_PATHS = {
-    "skills/test-automation/evals/lunarpass-no-discovery-files",
-    "skills/test-automation/evals/lunarpass-booking-from-scratch",
-    "skills/test-automation/evals/lunarpass-edit-mission",
-    "skills/test-automation/evals/serverest-cancel-purchase-restock",
-    "skills/test-automation/evals/serverest-already-covered",
-    "skills/test-stack-discovery/evals/serverest-bdd-existing-file",
-    "skills/test-stack-discovery/evals/lunarpass-separate-test-repo",
-}
 # written by `claude plugin eval` inside evals/: run output and MCP mocks, not eval cases
 EVAL_TOOL_DIRS = {"results", "mocks"}
 TEXT_EXT = {".md", ".yaml", ".yml", ".json", ".sh", ".py", ".js", ".ts", ".txt", ".feature", ""}
@@ -209,7 +198,7 @@ def check_triggers(root, name, errors):
         errors.append(f"{rel}: needs both should_trigger true and false cases")
 
 
-def check_absolute_paths(root, name, errors, warnings):
+def check_absolute_paths(root, name, errors):
     """Every text file of the skill (SKILL.md, references/, scripts/, evals/), not only evals."""
     skill_dir = os.path.join(root, "skills", name)
     evals_dir = os.path.join(skill_dir, "evals")
@@ -227,23 +216,20 @@ def check_absolute_paths(root, name, errors, warnings):
                 continue
             for n, line in enumerate(lines, 1):
                 if ABSOLUTE_PATH_RE.search(line):
-                    case = "/".join(rel.split(os.sep)[:4])
-                    (warnings if case in KNOWN_ABSOLUTE_PATHS else errors).append(f"{rel}:{n}: machine-specific absolute path; use a relative path")
+                    errors.append(f"{rel}:{n}: machine-specific absolute path; use a relative path")
 
 
 def main():
     root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
     skills_root = os.path.join(root, "skills")
     skills = sorted(d for d in os.listdir(skills_root) if is_skill_dir(os.path.join(skills_root, d)))
-    errors, warnings = [], []
+    errors = []
     for name in skills:
         check_skill(root, name, errors)
         check_evals(root, name, errors)
         check_triggers(root, name, errors)
-        check_absolute_paths(root, name, errors, warnings)
+        check_absolute_paths(root, name, errors)
     check_symlinks(root, skills, errors)
-    for w in warnings:
-        print(f"WARNING {w} (known, see KNOWN_ABSOLUTE_PATHS)")
     for e in errors:
         print(f"ERROR {e}")
     print(f"\n{len(skills)} skills checked: " + (f"{len(errors)} error(s)" if errors else "all checks passed"))

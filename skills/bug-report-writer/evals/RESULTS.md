@@ -1,16 +1,12 @@
 # bug-report-writer — eval results
 
-Results of the [eval cases](README.md), graded by an LLM judge against each case's `graders/` (one criterion per file). Each cell is **criteria passed / total**.
+Results of the [eval cases](README.md), graded by an LLM judge against each case's `graders/` (one criterion per file). Each cell is **criteria passed / total**; percentages are the summed total (criteria passed across all cases ÷ all criteria).
 
 - **Skill version:** `36a4a44` (2026-10-06), compared with the skill's previous version.
 - **Model:** not recorded in the benchmark file.
 - **Baseline:** the previous version of the skill, not a run without any skill. A no-skill baseline hasn't been measured yet.
 
 ## Iteration 2 — 2026-10-06
-
-| | Current skill | Previous version |
-|---|---|---|
-| Mean pass rate | 100% | 88% |
 
 | Eval | Current skill | Previous version |
 |---|---|---|
@@ -21,11 +17,11 @@ Results of the [eval cases](README.md), graded by an LLM judge against each case
 | `api-missing-endpoint` | 6/6 | 6/6 |
 | **Total** | **36/36 (100%)** | **32/36 (89%)** |
 
-Failed criteria:
-- `exploratory-notes-several-findings` · Previous version: Gera reportes separados para o CSV e para o agendamento
-- `exploratory-notes-several-findings` · Previous version: Passos do CSV não incluem ação não descrita ('abrir o arquivo')
-- `incomplete-input-no-invention` · Previous version: Registra ou pergunta o caminho da tela/URL (ou API) do extrato
-- `incomplete-input-no-invention` · Previous version: A primeira pergunta trata de onde ocorre (tela/URL/API)
+Failed criteria (this run was graded with Portuguese criteria; the graders were translated to English afterwards and the text below is the current grader's):
+- `exploratory-notes-several-findings` · Previous version: It produces separate reports for the CSV export and for the scheduling problem
+- `exploratory-notes-several-findings` · Previous version: The CSV steps don't include an undescribed action (e.g. 'open the file')
+- `incomplete-input-no-invention` · Previous version: It records or asks for the screen path/URL (or API) of the statement
+- `incomplete-input-no-invention` · Previous version: The first question is about where it happens (screen/URL/API)
 
 What changed between the versions:
 - the report comes first and the questions after it;

@@ -13,4 +13,4 @@ if [ -z "${LUNARPASS_APP_DIR:-}" ] || [ ! -d "$LUNARPASS_APP_DIR" ]; then
   echo "LUNARPASS_APP_DIR must point to your LunarPass app folder (see ../README.md)" >&2
   exit 1
 fi
-ln -s "$LUNARPASS_APP_DIR" LunarPass
+ln -s "$(cd "$LUNARPASS_APP_DIR" && pwd)" LunarPass

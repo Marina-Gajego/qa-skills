@@ -1,6 +1,6 @@
 # test-design — eval results
 
-Results of the [eval cases](README.md), graded by an LLM judge against each case's `graders/` (one criterion per file). Each cell is **criteria passed / total** for one run.
+Results of the [eval cases](README.md), graded by an LLM judge against each case's `graders/` (one criterion per file). Each cell is **criteria passed / total** for one run; percentages are always the summed total (criteria passed across all cases ÷ all criteria).
 
 - **Skill version:** the drafts that became the skill merged in PR #5 (`d849975`). Iterations 3 and 4 are the last drafts before the merge.
 - **Models:** Claude Opus and Claude Sonnet. The benchmark files didn't record exact model versions.
@@ -15,7 +15,7 @@ Results of the [eval cases](README.md), graded by an LLM judge against each case
 | 5 harder cases (iteration 3, 2026-12-03) | 96% | 78% | not run |
 | Re-run of the weakest cases after fixes (iteration 4, 2026-12-03) | 9/10 on 1 case | 18/22 (82%) on 2 cases | not run |
 
-Overall: Opus passed 96–100% of the checks, and Sonnet about 80% on the harder cases after the fixes. Without the skill, 19–31% passed (iteration 1: 31%; iteration 2: 19%). The biggest gap is the gate: from a title alone, the run without the skill planned 56 cases built on assumed rules, while the skill blocked and asked for the documents.
+Overall: Opus passed 96–100% of the checks, and Sonnet about 80% on the harder cases after the fixes. Without the skill, 19–33% passed (iteration 1: 10/30, 33%; iteration 2: 6/31, 19%). The biggest gap is the gate: from a title alone, the run without the skill planned 56 cases built on assumed rules, while the skill blocked and asked for the documents.
 
 ## Iteration 2 — 2026-12-02 (first 3 cases, with baseline)
 

@@ -5,16 +5,17 @@ Results of the [eval cases](README.md), graded by an LLM judge against each case
 - **Skill version:** the drafts that became the skill merged as `3021279` (2026-10-27).
 - **Model:** not recorded in the benchmark files.
 - **Without skill:** the same prompt and model with no skill loaded.
+- **Test repo:** the LunarPass runs used [lunarpass-playwright-tests](https://github.com/Marina-Gajego/lunarpass-playwright-tests) at `e7b1702` (branch `adt-03`) with no changes to tracked files, the same commit the setup scripts clone. ServeRest used [serverest-bmad-tea-automation-qa](https://github.com/Marina-Gajego/serverest-bmad-tea-automation-qa) at `4725008`.
 - **Runs:** 1 per case and configuration. The generated tests were checked statically (type-check, `playwright test --list`, `mvn test-compile`, `reuse_index.py --check`), not run against the apps.
 
 ## Summary
 
 | | With skill | Without skill |
 |---|---|---|
-| Iteration 2 — 2026-10-27 (5 cases) | 98% | 79% |
-| Iteration 1 — 2026-10-27 (4 cases) | 92% | 81% |
+| Iteration 2 — 2026-10-27 (5 cases) | 45/46 (98%) | 35/46 (76%) |
+| Iteration 1 — 2026-10-27 (4 cases) | 28/31 (90%) | 24/31 (77%) |
 
-The percentages are the mean of the per-case pass rates, as the benchmark reports them. The difference is in what the skill exists for:
+The percentages are the summed total (criteria passed across all cases ÷ all criteria). The benchmark files report the mean of the per-case rates instead (98% vs 79%, 92% vs 81%), which weighs a 4-criterion case as much as a 12-criterion one. The difference is in what the skill exists for:
 - the test case is written first;
 - existing code is reused: with the skill, `edit-mission` extracted a shared form, while the run without it duplicated 4 `NewMissionPage` locators;
 - the reply includes a reuse map.

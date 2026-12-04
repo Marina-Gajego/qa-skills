@@ -24,7 +24,7 @@ The `.qa-skills/` files in `files/` are what `test-stack-discovery` wrote for th
     - one case at a time, since they share the test user.
 - **ServeRest cases:**
   - JDK 17 and Maven, for `mvn test-compile`.
-  - To run the scenarios for real, start ServeRest on a port other than 3000 (e.g. `npx serverest@latest -p 3001`) and pass `-Dbase.url=http://localhost:3001`.
+  - To run the scenarios for real, start ServeRest on a port other than 3000 (e.g. `npx serverest@3.5.1 -p 3001`, the version the exploratory-testing evals use) and pass `-Dbase.url=http://localhost:3001`.
   - The runner pins `@regression`, so pick features with `-Dcucumber.features=...` rather than tags.
 
 ## Running
@@ -33,7 +33,9 @@ The cases use the `claude plugin eval` format (`prompt.md` + `case.yaml` + `grad
 
 ```bash
 export LUNARPASS_APP_DIR=/path/to/LunarPass   # optional, see above
-claude plugin eval skills/test-automation --scaffold --allow-tools Bash Write Edit --runs 1 --case lunarpass-edit-mission
+claude plugin eval skills/test-automation --no-publish --scaffold --allow-tools Bash Write Edit --runs 1 --case lunarpass-edit-mission
 ```
+
+`--no-publish` keeps the HTML report on your machine. Without it, `claude plugin eval` publishes the report to claude.ai when your account supports it, and the report includes the files the run worked on. The LunarPass app is a course package that can't be redistributed, so never publish those runs.
 
 A run took about 1–5 minutes per case in past benchmarks, plus the clone and `yarn install`. Results go to `evals/results/`, which git ignores. Publish the numbers in [RESULTS.md](RESULTS.md).

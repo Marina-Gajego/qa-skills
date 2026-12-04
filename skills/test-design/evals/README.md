@@ -18,7 +18,9 @@ Trigger cases for the description are in [triggers.json](triggers.json).
 ## Running
 
 ```bash
-claude plugin eval skills/test-design --scaffold --allow-tools Bash Write Edit --runs 1
+claude plugin eval skills/test-design --no-publish --scaffold --allow-tools Bash Write Edit --runs 1
 ```
+
+`--no-publish` keeps the HTML report on your machine. Without it, `claude plugin eval` publishes the report to claude.ai when your account supports it, and the report includes the files the run worked on.
 
 A run takes from under a minute (the blocking case) to about 10 minutes per case. Results go to `evals/results/`, which git ignores. Publish the numbers in [RESULTS.md](RESULTS.md).

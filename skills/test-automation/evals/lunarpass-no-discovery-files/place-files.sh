@@ -10,7 +10,7 @@ git -C LunarPassTests checkout --quiet e7b1702b828a57c84d0fe2734308addbaecae2da
 # The LunarPass app is a course package that can't be redistributed: link your own copy
 # as a sibling folder, like Metodo-ADT/LunarPass next to Metodo-ADT/LunarPassTests.
 if [ -n "${LUNARPASS_APP_DIR:-}" ] && [ -d "$LUNARPASS_APP_DIR" ]; then
-  ln -s "$LUNARPASS_APP_DIR" LunarPass
+  ln -s "$(cd "$LUNARPASS_APP_DIR" && pwd)" LunarPass
 else
   echo "warning: LUNARPASS_APP_DIR not set or not a folder; the agent can't read the product or run the app" >&2
 fi

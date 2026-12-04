@@ -19,7 +19,9 @@ The cases use the `claude plugin eval` format (`prompt.md` + `case.yaml` + `grad
 
 ```bash
 export LUNARPASS_APP_DIR=/path/to/LunarPass
-claude plugin eval skills/test-stack-discovery --scaffold --allow-tools Bash Write Edit --runs 1
+claude plugin eval skills/test-stack-discovery --no-publish --scaffold --allow-tools Bash Write Edit --runs 1
 ```
+
+`--no-publish` keeps the HTML report on your machine. Without it, `claude plugin eval` publishes the report to claude.ai when your account supports it, and the report includes the files the run worked on. The LunarPass app is a course package that can't be redistributed, so never publish those runs.
 
 A full discovery takes about 8–12 minutes per case. Results go to `evals/results/`, which git ignores.

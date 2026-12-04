@@ -15,7 +15,9 @@ Trigger cases for the description are in [triggers.json](triggers.json).
 ## Running
 
 ```bash
-claude plugin eval skills/bug-report-writer --scaffold --allow-tools Write --runs 3
+claude plugin eval skills/bug-report-writer --no-publish --scaffold --allow-tools Write --runs 3
 ```
+
+`--no-publish` keeps the HTML report on your machine. Without it, `claude plugin eval` publishes the report to claude.ai when your account supports it, and the report includes the files the run worked on.
 
 `--scaffold` is only needed by `failed-automated-test`, which copies its input files. A run takes about 40 seconds per case. Results go to `evals/results/`, which git ignores. Publish the numbers in [RESULTS.md](RESULTS.md).
