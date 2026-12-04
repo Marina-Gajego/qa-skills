@@ -4,7 +4,7 @@
 
 Instead of a library of code, this repository is made of **know-how**: each skill packages a QA practice so an AI agent can execute it consistently, using MCP servers and the tools your team already uses along the way.
 
-**Status:** 🚧 Early stage — five skills available today, more being added over time.
+**Status:** five skills available today, more being added over time.
 
 ---
 
