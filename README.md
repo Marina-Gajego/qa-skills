@@ -54,13 +54,18 @@ qa-skills/
 │       ├── references/     # Checklists, heuristics, templates, labels (optional)
 │       ├── scripts/        # Helper scripts, Python stdlib only (optional)
 │       └── evals/          # Eval cases: prompt.md + case.yaml + graders/ (optional)
+├── scripts/                # validate_skills.py: repository rules checked in CI
+├── tests/                  # Unit tests of the helper scripts and the validator (unittest)
 ├── .claude/skills/         # Symlinks to skills/, so Claude Code loads them when opened here
 ├── .mcp.json               # Playwright MCP, loaded by Claude Code when opened here
 ├── docs/
 │   ├── configuration.md    # Language preference (.qa-skills.yaml) and the .qa-skills/ folder
 │   └── mcp-and-tools.md    # MCP servers and tools the skills rely on
 ├── .qa-skills.example.yaml # Preferences template (language)
-├── .github/ISSUE_TEMPLATE/ # "Bug report" and "Skill idea" issue templates
+├── .github/
+│   ├── ISSUE_TEMPLATE/     # "Bug report" and "Skill idea" issue templates
+│   ├── workflows/          # validate.yml: static CI (no agent, no API key)
+│   └── pull_request_template.md
 ├── CONTRIBUTING.md
 └── LICENSE
 ```

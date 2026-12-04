@@ -5,8 +5,9 @@
 .env
 node_modules/
 
-# skill-creator eval workspaces
+# skill-creator eval workspaces and `claude plugin eval` run output
 *-workspace/
+skills/*/evals/results/
 
 # local bug reports saved by bug-report-writer (may contain project data)
 bug-reports/
@@ -14,6 +15,10 @@ bug-reports/
 # local exploratory session reports (may contain project data) and Playwright MCP output
 exploratory-sessions/
 .playwright-mcp/
+
 # personal notes kept at the repo root (not part of the project)
 post-linkedin-*.md
 plano-maturidade.md
+
+# Python bytecode (scripts and tests)
+__pycache__/

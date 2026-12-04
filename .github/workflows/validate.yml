@@ -1,0 +1,53 @@
+# Static checks only: no agent, no LLM, no API key. LLM evals run locally (see CONTRIBUTING).
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Repository rules (scripts/validate_skills.py)
+        run: python scripts/validate_skills.py
+
+      - name: Agent Skills spec (skills-ref validate)
+        if: ${{ !cancelled() }}  # run every check even if an earlier one failed
+        env:
+          # official reference validator, pinned to a commit: https://github.com/agentskills/agentskills/tree/main/skills-ref
+          SKILLS_REF: git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref
+        run: |
+          pip install --quiet "$SKILLS_REF"
+          status=0
+          for skill in skills/*/; do
+            case "$skill" in *-workspace/) continue ;; esac
+            skills-ref validate "$skill" || status=1
+          done
+          exit $status
+
+      - name: Scripts compile
+        if: ${{ !cancelled() }}  # run every check even if an earlier one failed
+        run: python -m py_compile scripts/*.py skills/*/scripts/*.py
+
+      - name: Script unit tests
+        if: ${{ !cancelled() }}  # run every check even if an earlier one failed
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Internal Markdown links
+        if: ${{ !cancelled() }}  # run every check even if an earlier one failed
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --include-fragments './**/*.md'
+          fail: true
