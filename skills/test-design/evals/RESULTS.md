@@ -7,6 +7,20 @@ Results of the [eval cases](README.md), graded by an LLM judge against each case
 - **Without skill:** the same prompt and model with no skill loaded.
 - **Runs:** 1 per case and configuration, so treat a single criterion as noise, not a trend.
 
+## Trigger eval — 2026-12-10
+
+Trigger evals check whether the `description` makes Claude load the skill for the right requests ([`triggers.json`](triggers.json): 10 that should trigger, 10 that shouldn't, including requests for the other skills here). Run with [`scripts/run_trigger_evals.py`](../../../scripts/run_trigger_evals.py): `claude-sonnet-5-5`, Claude Code 2.1.341, 3 runs per request (a request counts as triggered on at least 2 of 3), with the other four skills installed next to it. Skill at `a1ee368`.
+
+| Correct | Should trigger and did | Should trigger, didn't | Shouldn't, did | Shouldn't, didn't |
+|---|---|---|---|---|
+| **18/20** | 8/10 | 2 | 0 | 10/10 |
+
+Missed (0 of 3 runs):
+- "quais cenários eu deveria testar nessa alteração do cadastro de endereço? o PO mandou os critérios de aceite…"
+- "diseña los casos de prueba para esta historia de usuario de transferencias entre cuentas, con análisis de valores límite y tabla de decisión…"
+
+Both are requests Claude believes it can answer directly, which is why the README says to call this skill by name.
+
 ## Summary
 
 | | Opus + skill | Sonnet + skill | Without skill |
