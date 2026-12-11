@@ -30,7 +30,15 @@ claude plugin eval skills/<skill> --no-publish --scaffold --allow-tools Bash Wri
 - Results go to `skills/<skill>/evals/results/`, which git ignores.
 - When the target resolves as a plugin, `claude plugin eval` also runs a baseline without it (`--ablation with-without`). The with/without difference is the most convincing number to publish.
 
-**Trigger evals** use the [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) format: a list of `{"query", "should_trigger"}`. Ask the skill-creator skill to run the trigger eval for `skills/<skill>` with `evals/triggers.json`, then record how many queries triggered correctly.
+**Trigger evals** use the [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) format: a list of `{"query", "should_trigger"}`. Run them with:
+
+```bash
+python3 scripts/run_trigger_evals.py <skill> --runs 3 --workers 4 --model claude-sonnet-5-5
+```
+
+It uses skill-creator's detection with two fixes: each run gets its own project folder (with a shared folder, parallel runs see each other's temporary skill and are undercounted), and a run that gets no answer (usage limit, API error) is retried instead of counted as "not triggered". Progress is saved, so after a usage limit you run the same command again. Run it from your shell, not from a session opened in this repository: the repo's `.claude/skills/` would shadow the description under test.
+
+**Cases `claude plugin eval` can't run.** Its sandbox refuses shell connections to `localhost`, and in our runs it didn't load MCP servers from `.mcp.json`. Sessions on a local app run as a normal `claude -p` session and are graded with `scripts/grade_transcript.py` against the same `graders/`; [exploratory-testing/evals](../skills/exploratory-testing/evals/README.md) shows the commands.
 
 ## Recording the result
 

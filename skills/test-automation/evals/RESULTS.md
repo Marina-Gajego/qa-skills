@@ -8,6 +8,14 @@ Results of the [eval cases](README.md), graded by an LLM judge against each case
 - **Test repo:** the LunarPass runs used [lunarpass-playwright-tests](https://github.com/Marina-Gajego/lunarpass-playwright-tests) at `e7b1702` (branch `adt-03`) with no changes to tracked files, the same commit the setup scripts clone. ServeRest used [serverest-bmad-tea-automation-qa](https://github.com/Marina-Gajego/serverest-bmad-tea-automation-qa) at `4725008`.
 - **Runs:** 1 per case and configuration. The generated tests were checked statically (type-check, `playwright test --list`, `mvn test-compile`, `reuse_index.py --check`), not run against the apps.
 
+## Trigger eval — 2026-12-10
+
+Trigger evals check whether the `description` makes Claude load the skill for the right requests ([`triggers.json`](triggers.json): 10 that should trigger, 10 that shouldn't, including requests for the other skills here). Run with [`scripts/run_trigger_evals.py`](../../../scripts/run_trigger_evals.py): `claude-sonnet-5-5`, Claude Code 2.1.341, 3 runs per request (a request counts as triggered on at least 2 of 3), with the other four skills installed next to it. Skill at `a1ee368`.
+
+| Correct | Should trigger and did | Should trigger, didn't | Shouldn't, did | Shouldn't, didn't |
+|---|---|---|---|---|
+| **20/20** | 10/10 | 0 | 0 | 10/10 |
+
 ## Summary
 
 | | With skill | Without skill |

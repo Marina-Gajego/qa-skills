@@ -5,3 +5,7 @@
 set -eu
 git clone --quiet https://github.com/Marina-Gajego/lunarpass-playwright-tests.git LunarPassTests
 git -C LunarPassTests checkout --quiet e7b1702b828a57c84d0fe2734308addbaecae2da
+# Test users live in the test repo's .env, which is not committed: copy yours when given.
+if [ -n "${LUNARPASS_TESTS_ENV:-}" ]; then
+  cp "$LUNARPASS_TESTS_ENV" LunarPassTests/.env
+fi

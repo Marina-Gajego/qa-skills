@@ -15,11 +15,14 @@ There are no version tags yet. Until the first one, entries are grouped by the d
 - Trigger evals (`evals/triggers.json`) for all five skills (#8).
 - New eval cases: 5 for `bug-report-writer` and 3 for `exploratory-testing`, including a warning when the Playwright MCP isn't connected (#8).
 - `evals/RESULTS.md` with the benchmark numbers for `test-design`, `test-automation` and `bug-report-writer` (#8).
+- First full eval run (2026-12-10): trigger evals for all five skills (18–20 of 20 correct, no false positives), `bug-report-writer` with and without the skill (92% vs 72%), and `exploratory-testing` sessions on a real web app and API (`RESULTS.md` for every skill).
+- `scripts/run_trigger_evals.py` and `scripts/grade_transcript.py` to run trigger evals and grade sessions `claude plugin eval` can't run, locally.
 
 ### Changed
 - `test-design`, `test-automation`, `test-stack-discovery` and `exploratory-testing` descriptions shortened to at most 1024 characters, the Agent Skills limit (#6).
 
 ### Fixed
+- The exploratory LunarPass eval can log in: its setup copies the test users' `.env` when `LUNARPASS_TESTS_ENV` is set.
 - The `exploratory-testing` and `test-stack-discovery` frontmatter was invalid YAML for strict parsers (#6).
 
 ## 2026-12-03
