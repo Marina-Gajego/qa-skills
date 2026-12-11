@@ -1,4 +1,5 @@
 import os
+import subprocess
 import tempfile
 import unittest
 
@@ -9,6 +10,8 @@ VALIDATE = script("scripts", "validate_skills.py")
 SKILL_MD = """---
 name: demo-skill
 description: 'Does one QA job: a demo. Use whenever the user''s request says "demo".'
+metadata:
+  version: "1.0.0"
 ---
 
 # Demo
@@ -170,6 +173,80 @@ class ValidateSkillsTest(unittest.TestCase):
         write(self.base, "skills/demo-skill/references/guide.md", "# Guide\n")
         write(self.base, "skills/demo-skill/SKILL.md", SKILL_MD + "Run from /home/ana/repo.\n")
         self.assert_error("SKILL.md:")
+
+
+    # metadata.version
+    def test_missing_version(self):
+        write(self.base, "skills/demo-skill/SKILL.md", SKILL_MD.replace('metadata:\n  version: "1.0.0"\n', ""))
+        self.assert_error("no `metadata.version`")
+
+    def test_version_not_semver(self):
+        write(self.base, "skills/demo-skill/SKILL.md", SKILL_MD.replace('"1.0.0"', '"1.0"'))
+        self.assert_error("metadata.version `1.0` is not MAJOR.MINOR.PATCH")
+
+    def test_version_newer_than_plugin(self):
+        write(self.base, ".claude-plugin/marketplace.json", '{"plugins": [{"name": "x", "version": "0.9.0"}]}')
+        self.assert_error("metadata.version `1.0.0` is newer than the plugin version `0.9.0`")
+        write(self.base, ".claude-plugin/marketplace.json", '{"plugins": [{"name": "x", "version": "1.2.0"}]}')
+        self.assertEqual(self.validate().returncode, 0)
+
+    def test_metadata_mapping_is_not_invalid_yaml(self):
+        result = self.validate()
+        self.assertNotIn("without quotes", result.stdout)
+
+
+class StaleResultsTest(unittest.TestCase):
+    """The RESULTS.md warning reads git history, so these tests build a small repository."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = self.tmp.name
+        valid_repo(self.base)
+        write(self.base, "skills/demo-skill/evals/RESULTS.md", "# results\n")
+        self.git("init", "-q")
+        self.commit("first")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def git(self, *args):
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+                   GIT_COMMITTER_EMAIL="t@t")
+        subprocess.run(["git", "-C", self.base, *args], check=True, capture_output=True, env=env)
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
+
+    def warnings(self):
+        result = run(VALIDATE, self.base)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        return [line for line in result.stdout.splitlines() if line.startswith("WARNING")]
+
+    def test_results_newer_than_skill(self):
+        self.assertEqual(self.warnings(), [])
+
+    def test_body_change_after_results(self):
+        write(self.base, "skills/demo-skill/SKILL.md", SKILL_MD + "\nA new rule.\n")
+        self.commit("change body")
+        self.assertIn("RESULTS.md: SKILL.md or references/ changed after the last results", self.warnings()[0])
+
+    def test_reference_change_after_results(self):
+        write(self.base, "skills/demo-skill/references/guide.md", "# Guide\n\nNew step.\n")
+        self.commit("change reference")
+        self.assertEqual(len(self.warnings()), 1)
+
+    def test_version_only_change_is_not_stale(self):
+        write(self.base, "skills/demo-skill/SKILL.md", SKILL_MD.replace('"1.0.0"', '"1.1.0"'))
+        write(self.base, ".claude-plugin/marketplace.json", '{"plugins": [{"name": "x", "version": "1.1.0"}]}')
+        self.commit("release")
+        self.assertEqual(self.warnings(), [])
+
+    def test_results_updated_with_the_change(self):
+        write(self.base, "skills/demo-skill/SKILL.md", SKILL_MD + "\nA new rule.\n")
+        write(self.base, "skills/demo-skill/evals/RESULTS.md", "# results\n\nnew run\n")
+        self.commit("change and results")
+        self.assertEqual(self.warnings(), [])
 
 
 if __name__ == "__main__":

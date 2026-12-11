@@ -1,6 +1,8 @@
 ---
 name: test-automation
 description: 'Writes new automated tests in the user''s own test repo exactly the way the team already writes them — test case first (Gherkin scenario or test/step titles), then the implementation (steps, page objects, services, fixtures, factories) — reusing every step, method and helper that already exists instead of duplicating code. Reads the `.qa-skills/` files from test-stack-discovery when present, with a lighter discovery of its own when not. Any stack; e2e UI, API and other suites. Use whenever the user wants a test automated, scripted or implemented — from a story, acceptance criteria, manual test case, Jira key, bug or description — or asks for a scenario, feature file, step definitions, page object or spec — e.g. "automate this scenario", "automatiza esse cenário", "escreve a feature e os steps", "automatiza o caso de teste do Jira", "automatiza la prueba". Not for mapping the test stack (test-stack-discovery), planning test cases (test-design), exploratory testing or bug reports.'
+metadata:
+  version: "1.0.0"
 ---
 
 # Test Automation
