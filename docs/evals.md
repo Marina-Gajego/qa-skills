@@ -48,4 +48,4 @@ Add a section at the top of `skills/<skill>/evals/RESULTS.md` with:
 - the failed criteria, word for word;
 - for trigger evals: true positives, false positives and false negatives.
 
-Commit `RESULTS.md` together with the skill change, and tick "Evals run locally and `evals/RESULTS.md` updated" in the pull request template. If the README quotes a number, update it to match.
+`scripts/validate_skills.py` (and CI) warns when a commit changed a skill's description, body or `references/` after its last `RESULTS.md`; a change of `metadata.version` alone doesn't count. Commit `RESULTS.md` together with the skill change, and tick "Evals run locally and `evals/RESULTS.md` updated" in the pull request template. If the README quotes a number, update it to match.

@@ -9,6 +9,10 @@ Each pull request adds its line under **Unreleased**; a release turns that secti
 
 ## [Unreleased]
 
+### Added
+- `metadata.version` in every skill's frontmatter: the release in which the skill last changed. The validator checks the format and that it isn't newer than the plugin version.
+- The validator warns when a skill's description, body or `references/` changed after its last `evals/RESULTS.md`.
+
 ## [1.0.0] - 2026-12-11
 
 First versioned release: five skills (`test-stack-discovery`, `test-design`, `test-automation`, `exploratory-testing`, `bug-report-writer`), installable as a Claude Code plugin, with static CI and published eval results.

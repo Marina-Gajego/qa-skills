@@ -1,6 +1,8 @@
 ---
 name: exploratory-testing
 description: 'Runs a real exploratory testing session (Session-Based Test Management) on a web app, API, mobile or desktop app — driving the product through MCP tools (Playwright MCP for web, HTTP for APIs) — and delivers a session report with charter, notes, defects with evidence, questions, coverage gaps and next charters. Use whenever the user asks for exploratory testing, an exploratory session, bug hunting, SBTM, a charter or a session report, or wants the AI to investigate a screen, flow or endpoint for defects and risks — e.g. "explore the checkout", "hunt for bugs in the signup", "teste exploratório", "explora a tela X procurando problemas", "caça bugs", "prueba exploratoria". Works on the user''s own project or URL: first finds the product, how to reach it and its requirements, then checks the tools to drive it are connected and warns when they aren''t. Not for scripted test cases/Gherkin (test-design), mapping selectors for page objects, or writing up bugs already found (bug-report-writer).'
+metadata:
+  version: "1.0.0"
 ---
 
 # Exploratory Testing
