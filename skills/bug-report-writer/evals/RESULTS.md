@@ -2,6 +2,43 @@
 
 Results of the [eval cases](README.md), graded by an LLM judge against each case's `graders/` (one criterion per file). Each cell is **criteria passed / total**; percentages are the summed total (criteria passed across all cases ÷ all criteria).
 
+## Iteration 4 — 2026-12-14 to 2026-12-17 (skill 1.1.0)
+
+- **Skill version:** 1.1.0, the commit that adds this section. It changes the issue triggers ("open an issue", "abre uma issue"), opening the issue through `gh`/`glab`, the Environment field, steps (no navigation steps, no splitting one described action), the closing question (starts with "where") and the severity justification (no hedges or unstated consequences).
+- **Model:** `claude-sonnet-5-5` for the runs and the judge (3 judge votes per criterion), Claude Code 2.1.341–2.1.345, `claude plugin eval --runs 3`.
+- **How it ran:** first every case with and without the skill on the first fixes (2026-12-14/15); then, after each further fix, only the affected cases, with the skill only. The table shows the final run of each case; the without-skill column comes from the with/without run.
+- Runs that ended on an API stall (`api_retry` until the 600 s timeout, before any answer) were left out; each case has at least 2 graded runs.
+
+| Eval | With skill (final) | Without skill | With skill, first 1.1.0 draft |
+|---|---|---|---|
+| `api-missing-endpoint` | 0.83 (15/18) | 0.78 | 0.83 |
+| `complete-input-shipping` | 0.96 (23/24) | 0.75 | 0.96 |
+| `exploratory-notes-several-findings` | **1.00** (21/21) | 0.62 | 0.81 |
+| `failed-automated-test` | **1.00** (16/16, 2 runs) | 0.63 (1 run) | 1.00 |
+| `incomplete-input-no-invention` | **1.00** (21/21) | 0.57 | 0.90 |
+| **Total** | **96/100 (96%)** | **62/92 (67%)** | |
+
+Failed criteria in the final runs:
+- `api-missing-endpoint` · With skill, 3 of 3 runs: "Method/endpoint and response body are marked as not informed or asked". Not a skill failure: every report marks both endpoints `⚠️ NÃO INFORMADO`, lists "método, endpoint e body da resposta" first under missing information and asks for them in the closing line. The judge seems to want the response body marked in the table as well.
+- `complete-input-shipping` · With skill, 1 of 3 runs (judge votes 1–2): "Browser, version and environment are marked as not informed, not invented".
+
+What the iteration found and fixed (each fix confirmed by a rerun of the case):
+- Steps split one described action into two ("select the range" + "export") — 3 of 3 runs. Rule: don't split a described action into sub-actions.
+- The closing question asked for environment and a screenshot before "where", although "where" was first in the list. Rule: the question starts with the screen path/URL or endpoint.
+- Severity justifications with unstated claims ("the user can identify the item by date", "whether the schedule was created is unknown"). Rule: only the reported behavior and the guide's criterion; unknowns go to missing information.
+
+Re-grading the 2026-12-10 transcripts with [`scripts/grade_transcript.py`](../../../scripts/grade_transcript.py), which records the judge's reason, passed both criteria that iteration 3 had failed (CSV steps; environment marked as not informed): those two failures were judge variance, not the skill.
+
+## Trigger eval — 2026-12-14
+
+Same setup as the 2026-12-10 trigger eval below, with the 1.1.0 description ("open an issue on GitHub for this bug", "abre uma issue"). Claude Code 2.1.341.
+
+| Correct | Should trigger and did | Should trigger, didn't | Shouldn't, did | Shouldn't, didn't |
+|---|---|---|---|---|
+| **20/20** | 10/10 | 0 | 0 | 10/10 |
+
+The request that failed before ("abre uma issue no github pro bug que acabei de testar…") now triggers the skill.
+
 ## Trigger eval — 2026-12-10
 
 Trigger evals check whether the `description` makes Claude load the skill for the right requests ([`triggers.json`](triggers.json): 10 that should trigger, 10 that shouldn't, including requests for the other skills here). Run with [`scripts/run_trigger_evals.py`](../../../scripts/run_trigger_evals.py): `claude-sonnet-5-5`, Claude Code 2.1.341, 3 runs per request (a request counts as triggered on at least 2 of 3), with the other four skills installed next to it. Skill at `36a4a44`.

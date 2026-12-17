@@ -12,7 +12,7 @@ Fill fields only with sourced information; anything missing becomes `⚠️ NOT 
 | **Priority** | Highest / High / Medium / Low — add *(suggested)* if not defined by the user |
 | **Module / Component** | e.g. PIX, Checkout, Login |
 | **Where (interface)** | Whatever applies to the bug, e.g. UI: `Menu > Screen > Section` · URL `/route` — API: `POST /v1/endpoint` → `500` — DB: `schema.table`, `ORA-00001` — Queue: `orders.payment`, message ID `...` — Job: `nightly-settlement`, run `...` (only what applies; don't add fields of other interfaces) |
-| **Environment** | Only what the user gave, e.g. Staging · App Android 4.12.0 (build 512) · Android 14 · Samsung S23 — or Staging · service payments 2.14.0 · Oracle 19c · Kafka cluster `stg-01` |
+| **Environment** | What the user gave, plus environment / product version / platform marked ⚠️ NOT PROVIDED when missing, e.g. Staging · App Android 4.12.0 (build 512) · Android 14 · Samsung S23 — or Staging · service payments 2.14.0 · Oracle 19c · Kafka cluster `stg-01` |
 | **Reproducibility** | As the source states it, e.g. Always (5/5) / Intermittent (2/5) / Once |
 | **Found during** | Exploratory / Regression / Automation / Production / UAT |
 | **Related to** | Story, business rule, spec or test case IDs |

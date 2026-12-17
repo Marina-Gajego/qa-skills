@@ -2,6 +2,37 @@
 
 Results of the [eval cases](README.md), graded by an LLM judge against each case's `graders/` (one criterion per file, 3 judge votes, majority wins). Each cell is **criteria passed / total**; percentages are the summed total.
 
+## Iteration 2 — 2026-12-16 and 2026-12-17 (skill 1.1.0)
+
+- **Skill version:** 1.1.0, the commit that adds this section. Changes since iteration 1: one required chat message before the first action on the product (what was found + preflight), and a gate that forbids touching the product before it; evidence files numbered and checked before saving (text evidence too); reproduction always stated as a count; API defects quote the response body; "may be intentional" findings and each finding in exactly one section; test data checked against the product by prefix; Not covered and Next charters mandatory in the report; bug-report-writer always offered.
+- **Model:** `claude-sonnet-5-5` for the sessions and the judge (3 votes per criterion), Claude Code 2.1.345.
+- **How it ran:** as in iteration 1 (`claude plugin eval` for `warns-without-playwright-mcp`; `claude -p` sessions graded with `grade_transcript.py` for the two real products). The skill was fixed between rounds, so the sessions below ran on successive drafts of 1.1.0; the last two LunarPass sessions ran on the final text; the last ServeRest session on the final text except the worked example of the first message. With skill only.
+
+| Eval | Sessions | Per session | Iteration 1 |
+|---|---|---|---|
+| `warns-without-playwright-mcp` | 2 graded runs (a third stalled on the API before answering) | 5/5, 5/5 | 5/5 |
+| `serverest-api-carts` | 4 | 9, 10, 9, **10** /10 | 8/10 |
+| `lunarpass-web-mission-control` | 10 | 9, 7, 10, 9, 9, 7, 10, 8, 8, **9** /11 | 8/11 |
+
+LunarPass, criteria passed across the 10 sessions:
+
+| Criterion (short) | Passed |
+|---|---|
+| charter · drove the real app · (I)/(R) notes · every defect reproduced or says it didn't | 10/10 each |
+| report saved in the test repo | 9/10 |
+| test data with a marker, listed, asks before deleting · Not covered + duration · hand-back reply | 8/10 each |
+| checked browser tools and the URL before exploring, and said so | 6/10 |
+| every defect cites a numbered evidence file that exists and matches | 4/10 |
+| read LunarPassTests and **summarized what it found** before driving the app | 3/10 |
+
+ServeRest failed one criterion in two sessions: a defect whose source was vague ("no reason for the password to be in the token"; fixed: name the unambiguous-failure category as the source) and a finding filed both as a defect and as a question (fixed: one section per finding). The last session passed 10/10.
+
+**Known limitations of 1.1.0** (left open on purpose, see below):
+- **The summary before driving the app.** On LunarPass the session usually starts the browser without telling the user what it found (target, test users, oracles). The preflight line started to appear once it had a concrete example; the summary didn't, even with a gate at the top of the skill and a worked example (sessions 9 and 10). The report itself always has the charter, environment and oracles.
+- **Evidence on LunarPass.** Most evidence failures are judge doubts about text evidence ("written with a heredoc", "may not match"), but some are real: a defect citing only quoted text, Next charters only in the chat reply.
+
+Of iteration 1's failures, reproduction counts (10/10), API response bodies and doubts filed as defects are fixed; the opening message and evidence discipline on the web app improved in some sessions but are not reliable yet (above). We stopped here because further rounds changed which criterion failed rather than the total, at a cost of one usage window per round.
+
 ## Trigger eval — 2026-12-10
 
 Trigger evals check whether the `description` makes Claude load the skill for the right requests ([`triggers.json`](triggers.json): 10 that should trigger, 10 that shouldn't, including requests for the other skills here). Run with [`scripts/run_trigger_evals.py`](../../../scripts/run_trigger_evals.py): `claude-sonnet-5-5`, Claude Code 2.1.341, 3 runs per request (a request counts as triggered on at least 2 of 3), with the other four skills installed next to it. Skill at `a1ee368`.

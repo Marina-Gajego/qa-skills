@@ -1,9 +1,9 @@
 # Issue Tracker Integration (optional)
 
-The skill works without any integration. When the session has an MCP server or tool for the team's issue tracker, it can also open the ticket.
+The skill works without any integration. When the session has an MCP server or tool for the team's issue tracker, or a tracker CLI that is already authenticated (`gh` for GitHub Issues, `glab` for GitLab), it can also open the ticket. Never log in or configure a CLI on the user's behalf.
 
 ## Flow
-1. **Detect** — check whether a tracker tool is available (Jira/Atlassian, Azure DevOps, GitHub Issues, GitLab, Linear, YouTrack, ClickUp…). If none, skip this file.
+1. **Detect** — check whether a tracker tool is available (Jira/Atlassian, Azure DevOps, GitHub Issues, GitLab, Linear, YouTrack, ClickUp…), or a CLI (`gh auth status`, `glab auth status`). If none, skip this file. The report still comes first: even when the user asks straight away to open an issue, write it, show it and confirm before creating.
 2. **Collect target info** — project key / repository / team, issue type (usually *Bug*), and any required custom fields. Ask only for what the tool requires and you can't infer.
 3. **Look for duplicates** — if the tool supports search, search open issues using the module + key words of the title. If likely duplicates exist, show them and ask whether to proceed, comment on the existing one, or stop.
 4. **Confirm** — show the final report and the field mapping. Wait for an explicit "yes".
