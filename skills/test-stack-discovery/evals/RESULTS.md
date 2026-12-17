@@ -2,6 +2,16 @@
 
 Results of this skill's evals. The behavior cases (see [README.md](README.md)) haven't been run with a judge yet; the README's note on tokens (Opus vs Sonnet) comes from earlier manual runs whose numbers weren't saved.
 
+## Trigger eval — 2026-12-14 (skill 1.1.0)
+
+Same setup as the 2026-12-10 trigger eval below, with the 1.1.0 description, which adds Portuguese requests to analyze a test repository ("analisa meu repositório de testes") and to check whether it follows POM/OOP. Claude Code 2.1.341. Skill: the commit that adds this section.
+
+| Correct | Should trigger and did | Should trigger, didn't | Shouldn't, did | Shouldn't, didn't |
+|---|---|---|---|---|
+| **20/20** | 10/10 | 0 | 0 | 10/10 |
+
+Both requests that failed before now trigger the skill.
+
 ## Trigger eval — 2026-12-10
 
 Trigger evals check whether the `description` makes Claude load the skill for the right requests ([`triggers.json`](triggers.json): 10 that should trigger, 10 that shouldn't, including requests for the other skills here). Run with [`scripts/run_trigger_evals.py`](../../../scripts/run_trigger_evals.py): `claude-sonnet-5-5`, Claude Code 2.1.341, 3 runs per request (a request counts as triggered on at least 2 of 3), with the other four skills installed next to it. Skill at `a840550`.

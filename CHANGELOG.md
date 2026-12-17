@@ -10,8 +10,15 @@ Each pull request adds its line under **Unreleased**; a release turns that secti
 ## [Unreleased]
 
 ### Added
+- Plugin version 1.1.0; `bug-report-writer`, `exploratory-testing` and `test-stack-discovery` at 1.1.0.
 - `metadata.version` in every skill's frontmatter: the release in which the skill last changed. The validator checks the format and that it isn't newer than the plugin version.
 - The validator warns when a skill's description, body or `references/` changed after its last `evals/RESULTS.md`.
+- `bug-report-writer` can open the issue through an authenticated `gh` or `glab` CLI, not only a tracker MCP; still only after the user confirms the report.
+
+### Changed
+- `bug-report-writer`: the description also triggers on "open an issue" / "abre uma issue"; Environment marks environment, product version and platform as not provided when missing; steps never add navigation or split one described action; the closing question starts with "where"; severity justifications carry no hedges or unstated consequences (evals: 96% vs 67% without the skill).
+- `exploratory-testing`: one chat message before the first action on the product (what was found + preflight); every defect states its reproduction count and cites numbered evidence files that exist (text evidence too), or says why there are none; API defects quote the response body; "may be intentional" findings go to Questions and each finding goes in one section only; test data is checked against the product before it's listed; Not covered and Next charters are mandatory in the report; bug-report-writer is always offered. Known limitation: on the web eval the opening summary is often skipped (see its `RESULTS.md`).
+- `test-stack-discovery`: the description also triggers on Portuguese requests to analyze a test repository or check whether it follows POM/OOP.
 
 ## [1.0.0] - 2026-12-11
 

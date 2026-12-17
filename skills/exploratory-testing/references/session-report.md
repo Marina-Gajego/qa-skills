@@ -1,6 +1,6 @@
 # Session report template
 
-Inspired by Jonathan Bach's *Session-Based Test Management* (2000). Write it in `report_language`, using the labels from [labels.md](labels.md). Notes are written in the first person, in natural language — they tell the story of the session. Drop optional sections that would be empty; mandatory ones stay (an empty Defects section says "No defects found in this session.").
+Inspired by Jonathan Bach's *Session-Based Test Management* (2000). Write it in `report_language`, using the labels from [labels.md](labels.md). Notes are written in the first person, in natural language — they tell the story of the session. Drop optional sections that would be empty; mandatory ones stay: Charter, Notes, Defects (empty: "No defects found in this session."), Questions, Not covered and Next charters. Next charters go in the report file, not only in the chat reply.
 
 ```markdown
 # Session Report — <Module / target>
@@ -25,7 +25,9 @@ Inspired by Jonathan Bach's *Session-Based Test Management* (2000). Write it in 
 1. **Cart accepts quantity above the maximum when the request bypasses the UI.**
    Where: `PATCH /api/cart/items/{id}` (cart screen). Data: item `qa-explore-01`, quantity `50`.
    What happened: 200 OK, cart total R$ 2.500,00. Expected: rejection — requirement RN-12 limits 10 units per item.
-   Reproduced: 2/2. Evidence: `03-cart-50-units.png`, request/response in `requests.md` #4.
+   Request: `PATCH /api/cart/items/qa-explore-01` `{"quantity": 50}` → `200 OK`
+   Response: `{"id": "qa-explore-01", "quantity": 50, "total": 2500.00}`
+   Reproduced: 2/2. Evidence: `03-cart-50-units.png`, `04-cart-patch-50.json`.
 
 ## Questions
 - Should the 10-unit limit be per item or per order? RN-12 says "per purchase".
@@ -48,6 +50,10 @@ Inspired by Jonathan Bach's *Session-Based Test Management* (2000). Write it in 
 - **Environment** — URL / API base URL / app version / device, exactly as observed. If you couldn't see a version, don't invent one.
 - **Duration** — real wall-clock time, plus approximate experiment count.
 - **Defects** — numbered, each with: where (screen path or method + endpoint), data used, what happened (exact messages), expected and **the source** of that expectation, reproducibility, evidence file names. Secrets masked. Off-charter defects start with "(Off-charter)".
+  - **Reproduced:** always a count (`2/2`). If it happened once and didn't come back, say so (`1/2 — didn't reproduce`); never leave the line out.
+  - **Evidence:** file names that exist next to `session.md`. A UI defect needs at least one screenshot; if you couldn't take one, write `Evidence: none — <reason>`.
+  - **API defects:** the request (method, URL, body sent), the status code and the response body, trimmed but unaltered, in the defect itself — not only in a referenced file.
+  - Not sure it's wrong ("may be intentional") and no source settles it? It goes to **Questions**, not here.
 - **Questions** — when answered later, keep them and append "Answered — …".
 - **Not covered**, **Test data created** and **Next charters** are what make the session useful to the next person; include them whenever there's something to say.
 
