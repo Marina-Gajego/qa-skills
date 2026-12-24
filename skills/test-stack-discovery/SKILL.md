@@ -2,7 +2,7 @@
 name: test-stack-discovery
 description: 'Deeply studies how the user''s own test automation is built — in a product or test repo — in focused sessions that each write a file in `.qa-skills/`, the repo''s long-term memory for other QA skills: stack and how to run each suite, architecture, how test cases are written, naming/selector/assertion conventions, step-by-step recipes for adding tests the team''s way, test data, auth, environments and CI — with file:line evidence for every claim. Use whenever the user wants to understand, map, document, onboard onto, learn the patterns of or assess (POM, OOP, layers) a test/automation project, or before writing automated tests where conventions aren''t known yet — e.g. "analyze my test repo", "learn our test conventions", "analisa meu repositório de testes", "mapeia a stack e a arquitetura da automação", "a automação segue POM e OOP?", "como esse repo de testes funciona?", "analiza mi repositorio de pruebas". Read-only: never runs the tests or copies secrets. Not for writing new tests (test-automation).'
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Test Stack Discovery
