@@ -9,12 +9,16 @@ Each pull request adds its line under **Unreleased**; a release turns that secti
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
+Fixes from the first judged runs of `test-stack-discovery` and `test-automation`: both are at 1.1.1; the other skills are unchanged.
+
 ### Changed
-- `test-stack-discovery`: checks for existing `.qa-skills/` files in the test repo (not the working directory), and `inventory.py` flags them, so they're never overwritten; the reply shows what changed from the existing files before asking to replace them; the questions are one continuous numbered list and only a one-sentence closing follows them; the uncertainties get one line in the summary; the product README's one-time setup, start command and port are recorded in layouts A/B, and in layout C the environment question is asked even when the test repo's README describes a start command; recipe skeletons start with their imports. First judged run of its behavior evals: 97% with the skill vs 25% without (see its `RESULTS.md`).
-- `test-automation`: the test file is written in its own step and listed with the runner before any implementation, also without the discovery files; static checks always run and are reported, with a type-check from the npx cache when the repo has no `typescript`; tests run in the foreground; the delivery gives the source (`path:line`) or `assumption` for each expected result. Evals with the tests run against the real apps: 94% (see its `RESULTS.md`).
+- `test-stack-discovery`: checks for existing `.qa-skills/` files in the test repo (not the working directory), and `inventory.py` flags them, so they're never overwritten; the reply shows what changed from the existing files before asking to replace them; the questions are one continuous numbered list and only a one-sentence closing follows them; the uncertainties get one line in the summary; the product README's one-time setup, start command and port are recorded in layouts A/B, and in layout C the environment question is asked even when the test repo's README describes a start command; recipe skeletons start with their imports. First judged run of its behavior evals: 97% with the skill vs 25% without (see its `RESULTS.md`) (#16).
+- `test-automation`: the test file is written in its own step and listed with the runner before any implementation, also without the discovery files; static checks always run and are reported, with a type-check from the npx cache when the repo has no `typescript`; tests run in the foreground; the delivery gives the source (`path:line`) or `assumption` for each expected result. Evals with the tests run against the real apps: 94% (see its `RESULTS.md`) (#16).
 
 ### Fixed
-- Evals: `scripts/grade_transcript.py` shows the judge the code and feature files the session wrote, not only Markdown, no longer counts files the setup script cloned, and gives the judge the final reply with a scripted word count (judges miscounted replies of 300–600 words as over 700); the setup scripts retry `git clone`; the LunarPass cases read local paths from a gitignored `.evals.env` because `claude plugin eval` doesn't pass environment variables to them.
+- Evals: `scripts/grade_transcript.py` shows the judge the code and feature files the session wrote, not only Markdown, no longer counts files the setup script cloned, and gives the judge the final reply with a scripted word count (judges miscounted replies of 300–600 words as over 700); the setup scripts retry `git clone`; the LunarPass cases read local paths from a gitignored `.evals.env` because `claude plugin eval` doesn't pass environment variables to them (#16).
 
 ## [1.1.0] - 2026-12-17
 
@@ -83,6 +87,7 @@ First versioned release: five skills (`test-stack-discovery`, `test-design`, `te
 - First skills: `bug-report-writer`, `exploratory-testing` (with the Playwright MCP) and `test-stack-discovery`.
 - Issue templates, CONTRIBUTING and README.
 
-[Unreleased]: https://github.com/Marina-Gajego/qa-skills/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Marina-Gajego/qa-skills/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/Marina-Gajego/qa-skills/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Marina-Gajego/qa-skills/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Marina-Gajego/qa-skills/releases/tag/v1.0.0

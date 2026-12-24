@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "qa-skills",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "QA skills: test-stack-discovery, test-design, test-automation, exploratory-testing and bug-report-writer",
       "source": "./",
       "strict": false,
