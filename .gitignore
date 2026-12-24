@@ -25,3 +25,6 @@ melhorias-skills.md
 
 # Python bytecode (scripts and tests)
 __pycache__/
+
+# local paths for the eval setup scripts (see docs/evals.md)
+.evals.env

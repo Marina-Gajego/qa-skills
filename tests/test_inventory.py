@@ -75,6 +75,14 @@ class InventoryTest(unittest.TestCase):
         self.assert_expected_inventory(result.stdout)
         self.assert_nothing_outside_or_secret(result.stdout)
 
+    def test_existing_qa_skills_files_are_flagged(self):
+        out = run(INVENTORY, self.repo).stdout
+        self.assertNotIn("EXISTING .qa-skills/", out)
+        write(self.repo, ".qa-skills/test-stack.md", "# Test stack\n")
+        out = run(INVENTORY, self.repo).stdout
+        self.assertIn("EXISTING .qa-skills/ FILES", out)
+        self.assertIn("`.qa-skills/test-stack.md`", out)
+
     @unittest.skipUnless(shutil.which("git"), "git not installed")
     def test_git_repo_excludes_vendor_and_ai_folders(self):
         git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com"]

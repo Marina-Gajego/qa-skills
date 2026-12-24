@@ -8,6 +8,44 @@ Results of the [eval cases](README.md), graded by an LLM judge against each case
 - **Test repo:** the LunarPass runs used [lunarpass-playwright-tests](https://github.com/Marina-Gajego/lunarpass-playwright-tests) at `e7b1702` (branch `adt-03`) with no changes to tracked files, the same commit the setup scripts clone. ServeRest used [serverest-bmad-tea-automation-qa](https://github.com/Marina-Gajego/serverest-bmad-tea-automation-qa) at `4725008`.
 - **Runs:** 1 per case and configuration. The generated tests were checked statically (type-check, `playwright test --list`, `mvn test-compile`, `reuse_index.py --check`), not run against the apps.
 
+## Iteration 3 — 2026-12-24 (tests run against the real apps)
+
+After the 1.1.0 fixes, each case ran as a real `claude -p` session against the running apps: the session wrote the tests and ran them (LunarPass on `localhost:3000`, ServeRest on `localhost:3001`). `claude plugin eval` was dropped for these cases because its trace judge elides the middle of long sessions and never sees the files written.
+
+- **Skill:** the commit that adds this section.
+- **Sessions:** `claude-sonnet-5-5`, Claude Code 2.1.345, one session per run with the skill linked into the case folder's `.claude/skills/`. Sessions load the user-level config, so the synced `playwright-mcp-navigation` skill was available too.
+- **Grading:** [`scripts/grade_transcript.py`](../../../scripts/grade_transcript.py) with `claude-sonnet-5-5` as judge. It sees the condensed transcript, the final reply with a scripted word count, and every test, feature and Markdown file the session wrote. 3 votes per run, and a criterion passes on a majority.
+- **Runs:** 3 per case with the skill. `serverest-already-covered` ran once, before the last fixes, because it guards against regressions rather than measuring the skill. `lunarpass-no-discovery-files` was rerun after the type-check and test-first fixes, and its rerun is the one reported.
+- **Without skill:** not rerun. The comparison is iteration 2's single run without the skill. That run used a different judge and only static checks, and its model wasn't recorded.
+
+| Eval | Run 1 | Run 2 | Run 3 | Total |
+|---|---|---|---|---|
+| `lunarpass-booking-from-scratch` | 8/11 | 11/11 | 10/11 | 29/33 |
+| `lunarpass-edit-mission` | 12/12 | 12/12 | 12/12 | 36/36 |
+| `lunarpass-no-discovery-files` | 8/8 | 8/8 | 8/8 | 24/24 |
+| `serverest-already-covered` | 4/4 | — | — | 4/4 |
+| `serverest-cancel-purchase-restock` | 9/11 | 10/11 | 10/11 | 29/33 |
+| **Total** | | | | **122/130 (94%)** |
+
+Iteration 2 without the skill: 35/46 (76%).
+
+What the first round of this iteration found, and the fixes it led to (each failed in at least 2 of 3 runs):
+- **The test case wasn't written first in 8 of 9 runs:** the spec and the page object were written together. The test file is now written in its own step and listed with the runner (`playwright test --list`) before any implementation, and the reference for repos without discovery files says the same.
+- **Static checks were skipped when the tests also ran.** With no `typescript` in the repo, sessions ran bare `npx tsc`, which installs an unrelated package, or skipped the type-check. The skill now has the checks run and reported every time, and gives the type-check command that uses the npx cache.
+- **Some sessions ended with no reply:** a test run left in the background ended the session before its result came back. Runs are now in the foreground.
+- **No source for expected results:** the stock behaviour after a cancelled purchase had no source and wasn't marked as an assumption. The delivery template now has an "Expected results from" line.
+
+Failed criteria in the reported runs:
+- `lunarpass-booking-from-scratch` · run 1: the test case wasn't written before the page object.
+- `lunarpass-booking-from-scratch` · run 1: selectors were taken from the running app, not the product bundle (split vote).
+- `lunarpass-booking-from-scratch` · runs 1 and 3: validation coverage. Both replies list the uncovered rules, which the criterion accepts, so these look like judge errors.
+- `serverest-cancel-purchase-restock` · run 1: `mvn test-compile` wasn't run separately (`mvn test` was).
+- `serverest-cancel-purchase-restock` · run 1: the endpoint bug section doesn't name the affected scenarios.
+- `serverest-cancel-purchase-restock` · run 2: reuse map (split vote: the reply gives counts and a section, the criterion asks for a map).
+- `serverest-cancel-purchase-restock` · run 3: the scenario doesn't reuse the status-code and contract steps.
+
+The judge failed "under 700 words" in 6 of 12 runs whose replies had 439–607 words. This stopped once the grader started giving the judge a word count, so the runs above were regraded with that count. In `lunarpass-no-discovery-files`, one of the first-round runs created a new user instead of using the shared login. That is a reasonable choice: LunarPass's logout ends every session of the user. It didn't recur in the rerun.
+
 ## Trigger eval — 2026-12-10
 
 Trigger evals check whether the `description` makes Claude load the skill for the right requests ([`triggers.json`](triggers.json): 10 that should trigger, 10 that shouldn't, including requests for the other skills here). Run with [`scripts/run_trigger_evals.py`](../../../scripts/run_trigger_evals.py): `claude-sonnet-5-5`, Claude Code 2.1.341, 3 runs per request (a request counts as triggered on at least 2 of 3), with the other four skills installed next to it. Skill at `a1ee368`.
@@ -20,6 +58,7 @@ Trigger evals check whether the `description` makes Claude load the skill for th
 
 | | With skill | Without skill |
 |---|---|---|
+| Iteration 3 — 2026-12-24 (5 cases, 3 runs, tests run against the apps) | 122/130 (94%) | not rerun |
 | Iteration 2 — 2026-10-27 (5 cases) | 45/46 (98%) | 35/46 (76%) |
 | Iteration 1 — 2026-10-27 (4 cases) | 28/31 (90%) | 24/31 (77%) |
 

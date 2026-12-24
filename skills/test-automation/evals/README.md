@@ -16,7 +16,7 @@ The `.qa-skills/` files in `files/` are what `test-stack-discovery` wrote for th
 
 - `git` and network access (the setup clones from GitHub).
 - **LunarPass cases:**
-  - The LunarPass app is a course package that can't be redistributed. To let the agent read the product (selectors, messages, routes), set `LUNARPASS_APP_DIR` to your copy. The setup links it as `./LunarPass`, next to `./LunarPassTests`. Without it the cases still run, but the agent can't check the product.
+  - The LunarPass app is a course package that can't be redistributed. To let the agent read the product (selectors, messages, routes), set `LUNARPASS_APP_DIR` to your copy in `.evals.env` at the repo root ([docs/evals.md](../../../docs/evals.md)). The setup links it as `./LunarPass`, next to `./LunarPassTests`. Without it the cases still run, but the agent can't check the product.
   - Node.js 20+ and `yarn`: the setup runs `yarn install` so `tsc` and `playwright test --list` work.
   - To run the generated tests against the app, you also need:
     - the app running on port 3000 (`yarn start` in the LunarPass folder, after its own setup with Supabase);
@@ -32,7 +32,7 @@ The `.qa-skills/` files in `files/` are what `test-stack-discovery` wrote for th
 The cases use the `claude plugin eval` format (`prompt.md` + `case.yaml` + `graders/`). The setup script only runs with `--scaffold`, and the tools the cases need must be granted:
 
 ```bash
-export LUNARPASS_APP_DIR=/path/to/LunarPass   # optional, see above
+echo 'LUNARPASS_APP_DIR=/path/to/LunarPass' >> .evals.env   # claude plugin eval doesn't pass env vars to the setup
 claude plugin eval skills/test-automation --no-publish --scaffold --allow-tools Bash Write Edit --runs 1 --case lunarpass-edit-mission
 ```
 
