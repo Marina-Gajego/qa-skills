@@ -145,6 +145,11 @@ def main():
     head = sh(["git", "rev-parse", "--short", "HEAD"], root).strip() if is_git else "not a git repo"
     print(f"# Inventory: {root}\n\ncommit: {head} · tracked files: {len(all_files)} · analyzed: {len(kept)} · "
           f"excluded: {excl['ai']} in AI-agent folders, {excl['vendor']} vendor/generated")
+    existing = sorted(os.path.relpath(os.path.join(d, f), root)
+                      for d, _, fs in os.walk(os.path.join(root, ".qa-skills")) for f in fs)
+    if existing:
+        print("EXISTING .qa-skills/ FILES — read them; don't overwrite, write each new file beside its old one "
+              "as .new.md: " + ", ".join(f"`{e}`" for e in existing))
     ai_present = sorted({a for a in AI_DIRS for f in all_files if f.startswith(a + "/")})
     if ai_present:
         print("AI-agent folders (excluded from counts): " + ", ".join(f"`{a}/`" for a in ai_present))

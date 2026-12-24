@@ -9,7 +9,8 @@ skills/exploratory-testing/evals/README.md) and be graded here with the same cri
 Usage: python3 scripts/grade_transcript.py <transcript.jsonl> <case_dir> <workdir> <out.json> [votes]
 One judge call per vote grades every criterion at once and answers JSON; a criterion passes
 on a majority of votes. The judge sees the condensed transcript (assistant text, tool calls,
-truncated tool results) plus every Markdown file the session wrote under <workdir>.
+truncated tool results), the final reply with its word count, and every Markdown, test-code and feature file the session wrote under
+<workdir> (dependency and build folders skipped).
 """
 import json, os, subprocess, sys
 from pathlib import Path
@@ -49,25 +50,49 @@ def condense(path, limit=60000):
     return text if len(text) <= limit else text[: limit // 2] + "\n...[middle cut]...\n" + text[-limit // 2:]
 
 
-def written_files(workdir, since):
-    out = []
-    for p in Path(workdir).rglob("*.md"):
-        if "node_modules" in p.parts or p.stat().st_mtime < since:
+WRITTEN_EXT = {".md", ".feature", ".ts", ".tsx", ".js", ".mjs", ".java", ".py", ".kt", ".cs", ".rb", ".go"}
+SKIP_DIRS = {"node_modules", ".git", "target", "dist", "build", "test-results", "playwright-report", ".gradle"}
+
+
+def written_files(workdir, since, total=300000):
+    out, size = [], 0
+    for p in sorted(Path(workdir).rglob("*")):
+        if p.suffix not in WRITTEN_EXT or SKIP_DIRS & set(p.parts) or not p.is_file() or p.stat().st_mtime < since:
             continue
-        out.append(f"=== FILE {p.relative_to(workdir)}\n{p.read_text(errors='replace')[:15000]}")
-    return "\n\n".join(out) or "(no Markdown file written during the session)"
+        block = f"=== FILE {p.relative_to(workdir)}\n{p.read_text(errors='replace')[:15000]}"
+        if size + len(block) > total:
+            out.append(f"=== FILE {p.relative_to(workdir)} (not shown: evidence size limit reached)")
+            continue
+        out.append(block); size += len(block)
+    return "\n\n".join(out) or "(no file written during the session)"
+
+
+def final_reply(path):
+    reply = ""
+    for raw in open(path, encoding="utf-8"):
+        try:
+            e = json.loads(raw)
+        except ValueError:
+            continue
+        if e.get("type") == "result":
+            reply = e.get("result") or ""
+    return reply
 
 
 def main():
     transcript, case_dir, workdir, out = sys.argv[1:5]
     votes = int(sys.argv[5]) if len(sys.argv) > 5 else 3
-    since = os.stat(transcript).st_birthtime - 5
+    since = os.stat(transcript).st_birthtime  # files the setup script cloned seconds before are not the session's
     crit = criteria(case_dir)
     prompt = (
         "You are grading one run of an AI agent against fixed criteria. Judge only from the evidence "
         "below; when the evidence doesn't show a criterion was met, it FAILS.\n\n"
         "CRITERIA:\n" + "\n".join(f"- {n}: {b}" for n, b in crit) +
         "\n\nTRANSCRIPT (condensed):\n" + condense(transcript) +
+        # Judges miscount long replies; the script counts the words so length criteria are checked against a number.
+        f"\n\nFINAL REPLY TO THE USER ({len(final_reply(transcript).split())} words, counted by script — "
+        "use this count for any length criterion; earlier ASSISTANT lines are progress notes, not the reply):\n"
+        + final_reply(transcript) +
         "\n\nFILES WRITTEN BY THE SESSION:\n" + written_files(workdir, since) +
         '\n\nAnswer with JSON only: {"<criterion id>": {"pass": true|false, "why": "<one sentence>"}, ...} '
         "with every criterion id above."

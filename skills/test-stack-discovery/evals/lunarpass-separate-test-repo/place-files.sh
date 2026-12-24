@@ -2,9 +2,19 @@
 # Prepares this eval in the current (scaffold) folder: clones LunarPassTests at a fixed commit.
 # Prerequisites and how to run: ../README.md
 set -eu
+# `claude plugin eval` doesn't pass environment variables to this script, so values not set
+# in the environment are read from the repo root's .evals.env (gitignored), e.g.
+#   LUNARPASS_APP_DIR=/path/to/LunarPass
+root="$(cd "$(dirname "$0")/../../../.." && pwd)"
+if [ -f "$root/.evals.env" ]; then
+  while IFS='=' read -r k v; do
+    case "$k" in LUNARPASS_APP_DIR|LUNARPASS_TESTS_ENV) [ -z "${!k:-}" ] && export "$k=$v" ;; esac
+  done < "$root/.evals.env"
+fi
 here="$(cd "$(dirname "$0")" && pwd)"
 
-git clone --quiet https://github.com/Marina-Gajego/lunarpass-playwright-tests.git LunarPassTests
+# Retry: a dropped connection mid-clone would fail the whole eval run.
+for i in 1 2 3; do git clone --quiet https://github.com/Marina-Gajego/lunarpass-playwright-tests.git LunarPassTests && break; rm -rf LunarPassTests; [ $i = 3 ] && exit 1; sleep 20; done
 git -C LunarPassTests checkout --quiet e7b1702b828a57c84d0fe2734308addbaecae2da
 
 # The LunarPass app is a course package that can't be redistributed: link your own copy

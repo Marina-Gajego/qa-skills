@@ -9,4 +9,4 @@ When the repo has no `.qa-skills/test-stack.md` (or an unknown version of it), l
 5. **Note the conventions with counts** where they matter for this test (file naming, title pattern, locator strategy, assertion style, tags/IDs) — e.g. "`getByRole` in 14/16 locators".
 6. **Run the reuse index** — it works the same without the discovery files.
 
-Then follow the sessions as usual, treating your notes as the files. In the delivery, say the tests were written without the discovery files and suggest running test-stack-discovery, so the next automation starts from a full map.
+Then follow the sessions as usual, treating your notes as the files. Reading the structural code isn't permission to change it yet: next is Session 1 — the test file alone, in its own write, listed with the runner — before any page object, fixture or helper is touched. In the delivery, say the tests were written without the discovery files and suggest running test-stack-discovery, so the next automation starts from a full map.

@@ -23,7 +23,7 @@ File names, section titles and sub-headings, header lines, the `Item` names in t
 | Questions | Perguntas | Preguntas |
 | Saved to | Salvo em | Guardado en |
 | Changes from the existing files | Mudanças em relação aos arquivos atuais | Cambios respecto a los archivos actuales |
-| Anything wrong or missing? Tell me and I'll update the files. | Algo errado ou faltando? Me fala que eu atualizo os arquivos. | ¿Algo incorrecto o que falte? Dímelo y actualizo los archivos. |
+| Anything wrong or missing? Tell me and I'll update the files — they hold no secrets, so commit them and every teammate's agent uses them. | Algo errado ou faltando? Me fala que eu atualizo os arquivos — eles não têm segredos, então pode commitar e o agente de todo mundo do time passa a usar. | ¿Algo incorrecto o que falte? Dímelo y actualizo los archivos — no tienen secretos, así que puedes hacer commit y el agente de todo el equipo los usará. |
 
 ## Layouts
 

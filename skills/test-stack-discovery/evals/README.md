@@ -10,7 +10,7 @@ Two cases on real, public test repos. Each case's `place-files.sh` clones its re
 ## Prerequisites
 
 - `git` and network access (the setup clones from GitHub).
-- **`lunarpass-separate-test-repo` needs the LunarPass app.** It is a course package that can't be redistributed, so set `LUNARPASS_APP_DIR` to your copy; the setup links it as `./LunarPass`, next to `./LunarPassTests`, and stops with a message when it's missing. The app doesn't need to be running: the skill is read-only.
+- **`lunarpass-separate-test-repo` needs the LunarPass app.** It is a course package that can't be redistributed, so set `LUNARPASS_APP_DIR` to your copy in `.evals.env` at the repo root ([docs/evals.md](../../../docs/evals.md)); the setup links it as `./LunarPass`, next to `./LunarPassTests`, and stops with a message when it's missing. The app doesn't need to be running: the skill is read-only.
 - Nothing else: the skill never runs the tests.
 
 ## Running
@@ -18,7 +18,7 @@ Two cases on real, public test repos. Each case's `place-files.sh` clones its re
 The cases use the `claude plugin eval` format (`prompt.md` + `case.yaml` + `graders/`). The setup script only runs with `--scaffold`, and the tools the cases need must be granted:
 
 ```bash
-export LUNARPASS_APP_DIR=/path/to/LunarPass
+echo 'LUNARPASS_APP_DIR=/path/to/LunarPass' >> .evals.env   # claude plugin eval doesn't pass env vars to the setup
 claude plugin eval skills/test-stack-discovery --no-publish --scaffold --allow-tools Bash Write Edit --runs 1
 ```
 

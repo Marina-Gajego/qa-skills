@@ -4,6 +4,7 @@
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
 
-git clone --quiet https://github.com/Marina-Gajego/serverest-bmad-tea-automation-qa.git serverest-bmad-tea-automation-qa
+# Retry: a dropped connection mid-clone would fail the whole eval run.
+for i in 1 2 3; do git clone --quiet https://github.com/Marina-Gajego/serverest-bmad-tea-automation-qa.git serverest-bmad-tea-automation-qa && break; rm -rf serverest-bmad-tea-automation-qa; [ $i = 3 ] && exit 1; sleep 20; done
 git -C serverest-bmad-tea-automation-qa checkout --quiet 4725008a773148b8a4d64879054a0829c1c6e604
 cp -R "$here/files/." .
